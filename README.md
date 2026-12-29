@@ -1,12 +1,20 @@
 # Scarlet Protocol
 
+**[Download Prism 10.8](https://github.com/Jgustafsonxjr1990/Scarlet-Protocol/releases/tag/v10.8)** · [GNOME 51 setup](Prism/GNOME/) · [Startup themes](Prism/Startup/) · [Plasma 6](Prism/Plasma/) · [Chrome](Prism/Chrome/)
+
+![Prism desktop](Prism/GNOME/preview/Files-and-Quick-Settings.png)
+
+Prism brings the carbon weave of the floating panel to the dock, calendar, Settings and window controls. Open Scarlet Protocol from Activities to tune the window handoff, drag trails, pointer light and animated wallpaper. [Browse the suite and previews](Prism/).
+
+## Original Plasma collection · v1.0.0
+
 A coordinated cyberpunk desktop for **KDE Plasma 6**: dark surfaces, rounded Classic Slits window frames, scarlet illumination, custom icons and cursors, desktop tools, synthesized sounds, and matching window effects. Includes the companion Chrome theme and new-tab dashboard.
 
 ![Scarlet Protocol window handoff](docs/phase-relay.png)
 
 ## Download and install
 
-**[Download the complete suite from Releases](https://github.com/Jgustafsonxjr1990/Scarlet-Protocol/releases/latest).** Extract the ZIP fully before launching an installer.
+**[Download the complete suite from Releases](https://github.com/Jgustafsonxjr1990/Scarlet-Protocol/releases/tag/v1.0.0).** Extract the ZIP fully before launching an installer.
 
 | Component | Start here |
 | --- | --- |

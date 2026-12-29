@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="200" height="36" viewBox="0 0 200 36">
+<title>Prism | Brushed ruby ribbon</title>
+<defs>
+<linearGradient id="reflection" x2="1" y2="0">
+  <stop offset="0" stop-color="#fff4f7" stop-opacity="0"/>
+  <stop offset="0.32" stop-color="#fffafe" stop-opacity="0.2"/>
+  <stop offset="0.46" stop-color="#ffc9d7" stop-opacity="0.1"/>
+  <stop offset="0.64" stop-color="#ffa5ba" stop-opacity="0.5"/>
+  <stop offset="0.79" stop-color="#fff0ff" stop-opacity="0.69"/>
+  <stop offset="1" stop-color="#fff5f8" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="ribbon" x2="1" y2=".35">
+  <stop offset="0" stop-color="#fb1e56" stop-opacity="0.12"/>
+  <stop offset="0.6" stop-color="#ff8da4" stop-opacity="0.055"/>
+  <stop offset="0.61" stop-color="#ffafbf" stop-opacity="0.13"/>
+  <stop offset="0.91" stop-color="#ff6886" stop-opacity="0.025"/>
+  <stop offset="1" stop-color="#ffcddd" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M0 0H200V3C130 9 83 30 0 21Z" fill="url(#ribbon)"/>
+<path d="M0 23C76 24 118 10 200 2C131 10 75 26 0 23Z" fill="url(#reflection)" opacity=".27"/>
+<path d="M96 34Q134 34 200 16Q140 36 96 34Z" fill="url(#reflection)" opacity=".4"/>
+<path d="M112 35H188L202 19Q170 35 112 35Z" fill="url(#ribbon)"/>
+<path d="M128 1H169L148 35H107Z" fill="#ffeff5" opacity=".033"/>
+<path d="M173 1H177L156 35H152Z" fill="#ffc0cc" opacity=".044"/>
+<path d="M0 3H62L67 8H104L109 3H200M0 31H120L125 26H158L163 31H200" fill="none" stroke="url(#reflection)" stroke-opacity=".48"/>
+<path d="M92 2H125L105 34H72Z" fill="#ffb5d5" opacity=".06"/>
+<path d="M85 3H106L103 6H82Z" fill="#ff7e9d" opacity=".28"/>
+</svg>

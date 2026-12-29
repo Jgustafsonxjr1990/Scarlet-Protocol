@@ -1,0 +1,26 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "kwin6_effect_scarlet_transit",
+    "Name": "Scarlet Protocol 10 — Transit",
+    "Description": "Bring in the next desktop with a short glide and a scarlet reflection on its front window.",
+    "Category": "Virtual Desktop Switching Animation",
+    "Icon": "preferences-system-windows-effect",
+    "License": "GPL-2.0-or-later",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ],
+    "Version": "10.3.0",
+    "EnabledByDefault": false
+  },
+  "X-KDE-Ordering": 55,
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js",
+  "X-KDE-ConfigModule": "kcm_kwin4_genericscripted",
+  "X-KWin-Exclusive-Category": "desktop-animations",
+  "org.kde.kwin.effect": {
+    "exclusiveGroup": "desktop-animations"
+  }
+}

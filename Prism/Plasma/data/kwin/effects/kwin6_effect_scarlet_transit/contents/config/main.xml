@@ -1,0 +1,23 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name="" />
+  <group name="">
+    <entry name="Duration" type="Int">
+      <label>Switch time (ms)</label>
+      <default>300</default>
+      <min>80</min>
+      <max>860</max>
+    </entry>
+    <entry name="Strength" type="Int">
+      <label>Reflection intensity (%)</label>
+      <default>73</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+    <entry name="Travel" type="Int">
+      <label>Window travel (px)</label>
+      <default>64</default>
+      <min>0</min>
+      <max>220</max>
+    </entry>
+  </group>
+</kcfg>

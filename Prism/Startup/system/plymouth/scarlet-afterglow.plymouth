@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Scarlet Protocol • Ignition
+Description=Three scarlet light bars with a rising silver reflection and a live progress strip
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/scarlet-afterglow
+ScriptFile=/usr/share/plymouth/themes/scarlet-afterglow/scarlet-afterglow.script

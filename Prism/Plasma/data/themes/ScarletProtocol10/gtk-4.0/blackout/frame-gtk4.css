@@ -1,0 +1,53 @@
+/* Afterglow Classic Slits at their original 32px pitch. */
+@media (not (prefers-contrast: more)) {
+  window.csd:not(.popup):not(.dialog):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-left):not(.tiled-right):not(.tiled-top):not(.tiled-bottom) {
+    border: 9px solid transparent;
+    border-radius: 20px;
+    border-image-source: url("frame-active.svg");
+    border-image-slice: 20;
+    border-image-width: 20px;
+    border-image-repeat: repeat;
+    box-shadow: 0 0 0 1px rgba(255,0,81,.70), 0 0 6px 1px rgba(255,0,81,.54), 0 0 14px 0 rgba(255,0,81,.24), 0 14px 34px 4px rgba(0,0,0,0.62);
+  }
+
+  window.csd:backdrop:not(.popup):not(.dialog):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-left):not(.tiled-right):not(.tiled-top):not(.tiled-bottom) {
+    border-image-source: url("frame-inactive.svg");
+    box-shadow: 0 0 0 1px rgba(228,25,81,.48), 0 0 9px 0 rgba(255,0,81,.28), 0 7px 21px 2px rgba(0,0,0,0.50);
+  }
+
+  window.csd:not(.popup):not(.dialog):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-left):not(.tiled-right):not(.tiled-top):not(.tiled-bottom) headerbar {
+    background-image: url("header-slit-active.svg"), linear-gradient(to bottom, #211922, #0e0e14 38%, #0b0d13);
+    background-position: center bottom, center;
+    background-repeat: repeat-x, no-repeat;
+    background-size: 32px 10px, 100% 100%;
+    box-shadow: none;
+  }
+
+  window.csd:not(.popup):not(.dialog):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-left):not(.tiled-right):not(.tiled-top):not(.tiled-bottom) headerbar:backdrop {
+    background-image: url("header-slit-inactive.svg"), linear-gradient(to bottom, #252833, #1a1c25 42%, #11131a);
+  }
+
+  /* The X11 frame surface renders only the titlebar. Tiled/maximized GTK also use this rail. */
+  window.ssd-frame headerbar.default-decoration,
+  window.maximized headerbar,
+  window.tiled headerbar,
+  window.tiled-left headerbar,
+  window.tiled-right headerbar,
+  window.tiled-top headerbar,
+  window.tiled-bottom headerbar {
+    background-image: url("header-rail-active.svg"), linear-gradient(to bottom, #211922, #0e0e14 38%, #0b0d13);
+    background-position: center bottom, center;
+    background-repeat: repeat-x, no-repeat;
+    background-size: 32px 10px, 100% 100%;
+  }
+
+  window.ssd-frame headerbar.default-decoration:backdrop,
+  window.maximized headerbar:backdrop,
+  window.tiled headerbar:backdrop,
+  window.tiled-left headerbar:backdrop,
+  window.tiled-right headerbar:backdrop,
+  window.tiled-top headerbar:backdrop,
+  window.tiled-bottom headerbar:backdrop {
+    background-image: url("header-rail-inactive.svg"), linear-gradient(to bottom, #252833, #1a1c25 42%, #11131a);
+  }
+}

@@ -1,0 +1,15 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="Intensity" type="Int"><default>3</default><min>0</min><max>3</max></entry>
+    <entry name="Sparks" type="Bool"><default>true</default></entry>
+    <entry name="Rain" type="Bool"><default>true</default></entry>
+    <entry name="Beams" type="Bool"><default>true</default></entry>
+    <entry name="Beacons" type="Bool"><default>true</default></entry>
+    <entry name="Clock" type="Bool"><default>false</default></entry>
+    <entry name="BatterySaver" type="Bool"><default>true</default></entry>
+    <entry name="PauseCovered" type="Bool"><default>false</default></entry>
+    <entry name="Viaduct" type="Bool"><default>false</default></entry>
+    <entry name="Traffic" type="Bool"><default>true</default></entry>
+  </group>
+</kcfg>

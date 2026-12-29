@@ -1,0 +1,26 @@
+uniform vec2 uSize;
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+uniform float uPhase, uLight;
+
+// fragment
+    vec4 src = cogl_color_out;
+    vec2 size = max(uSize, vec2(1.));
+    vec2 uv = cogl_tex_coord_in[0].xy;
+    float side = floor(uPhase * .5);
+    float t = clamp(uPhase - side * 2., 0., 1.);
+    if (side >= 2.) { uv = uv.yx; size = size.yx; }
+    if (mod(side, 2.) >= 1.) uv.y = 1. - uv.y;
+    vec2 q = min(uv, 1. - uv) * size;
+    float d = min(q.x, q.y);
+    float beam = (uv.y + .085 * uv.x - mix(-.16, 1.25, t)) * size.y;
+    float reflection = exp(-abs(beam) / 32.);
+    float edge = exp(-abs(d - 9.) / 14.);
+    float core = exp(-abs(beam) / 6.);
+    float red = smoothstep(.05, .5, src.r - max(src.g, src.b * .56));
+    float strength = uLight * smoothstep(0., .19, t) * (1. - smoothstep(.64, 1., t));
+    vec3 glint = vec3(1.,.012,.134) * (edge * (.32 + reflection * .46) + reflection * .125);
+    glint += vec3(.98,.47,.52) * (red * .44 + edge * .57) * core;
+    src.rgb = min(vec3(src.a), src.rgb + strength * src.a * glint);
+    cogl_color_out = src;

@@ -1,0 +1,532 @@
+/* Ruby Glass • optical light and controls over the original Ignition layout.
+ * 1x and 2x use the same vector artwork. Keep the entire screen edge reactive.
+ * A whole texture on a small control keeps its symbol and bezel aligned. */
+#panel, #panel:overview {
+  background-color: #0c0b11;
+  box-shadow: 0 2px 10px rgba(255,0,65,0.29);
+}
+#panel .panel-button, #panel:overview .panel-button {
+  text-shadow: 0 1px 2px #06060b;
+}
+#panel .panel-button .system-monitor-stat-section-label {
+  font-feature-settings: "tnum";
+  color: #ff6986;
+}
+#panel .panel-button .system-monitor-stat-section {
+  margin: 6px 1px;
+  border-radius: 6px;
+  background-color: rgba(6,3,10,.32);
+  box-shadow: inset 0 1px 2px rgba(2,0,5,.66);
+}
+#panel .panel-button:checked .system-monitor-stat-section-label,
+#panel .panel-button:focus .system-monitor-stat-section-label,
+#panel .panel-button:hover .system-monitor-stat-section-label,
+#panel .panel-button:checked StLabel { color: #fff8fa; }
+#panel .panel-button:focus, #panel .panel-button:hover,
+#panel:overview .panel-button:focus, #panel:overview .panel-button:hover {
+  border-image: url("ruby/panel-hover.svg") 0;
+  box-shadow: none;
+}
+#panel .panel-button:checked, #panel .panel-button:active,
+#panel:overview .panel-button:checked, #panel:overview .panel-button:active {
+  border-image: url("ruby/panel-pressed.svg") 0;
+  box-shadow: none;
+}
+#panel .panel-button.clock-display, #panel:overview .panel-button.clock-display,
+#panel .panel-button.screen-sharing-indicator, #panel:overview .panel-button.screen-sharing-indicator,
+#panel .panel-button.screen-recording-indicator, #panel:overview .panel-button.screen-recording-indicator {
+  border-image: none;
+}
+#panel .panel-button.screen-recording-indicator, #panel:overview .panel-button.screen-recording-indicator {
+  color: white;
+  box-shadow: inset 0 0 0 100px #c51a36;
+}
+#panel .panel-button.screen-sharing-indicator, #panel:overview .panel-button.screen-sharing-indicator {
+  color: #171214;
+  box-shadow: inset 0 0 0 100px #ffbf58;
+}
+#panel .panel-button.clock-display:checked,
+#panel .panel-button.clock-display:focus,
+#panel .panel-button.clock-display:hover { box-shadow: none; }
+#panel .panel-button.clock-display:checked .clock,
+#panel .panel-button.clock-display:focus .clock,
+#panel .panel-button.clock-display:hover .clock {
+  border-image: url("ruby/time-active.svg") 0;
+  color: #fff8fa;
+}
+#panel .panel-button#panelActivities .workspace-dot {
+  background-color: #ff1154;
+  box-shadow: 0 0 5px rgba(255,0,74,.75);
+}
+#panel .panel-button#panelActivities:checked .workspace-dot { background-color: #fff8fa; }
+
+/* System shelf. Preserve native power state, contrast and accessibility. */
+.quick-settings .quick-settings-system-item > StBoxLayout { border-color: #523041; }
+.quick-settings .quick-settings-system-item .power-item.quick-toggle.button,
+.quick-settings .quick-settings-system-item .power-item.quick-toggle.button:rtl {
+  border-image: url("ruby/charge-off.svg") 0;
+  border-color: transparent;
+  background-color: transparent;
+  color: #ff718f;
+}
+.quick-settings .quick-settings-system-item .power-item.quick-toggle.button:hover,
+.quick-settings .quick-settings-system-item .power-item.quick-toggle.button:focus {
+  border-image: url("ruby/charge-hover.svg") 0;
+  color: #fff8fa;
+}
+.quick-settings .quick-settings-system-item .icon-button:last-child { color: #ff6485; }
+.quick-settings .quick-settings-system-item .icon-button:last-child:hover,
+.quick-settings .quick-settings-system-item .icon-button:active { color: white; }
+.quick-settings .quick-settings-system-item .icon-button:focus {
+  border-image: url("ruby/square-hot.svg") 0;
+  color: #fff8fa;
+}
+.quick-settings .quick-slider .slider-bin {
+  border-image: url("ruby/scale.svg") 0;
+  border-color: transparent;
+  background-color: transparent;
+}
+.quick-settings .quick-slider .icon-button,
+.quick-settings .quick-slider .icon-button.flat {
+  color: #ff7893;
+  background-color: transparent;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child { color: #ff7893; }
+.quick-settings .quick-slider .icon-button:hover,
+.quick-settings .quick-slider .icon-button.flat:hover,
+.quick-settings .quick-slider .icon-button:focus {
+  border-image: url("ruby/square-hover.svg") 0;
+  color: #fff8fa;
+}
+.quick-settings .quick-slider .slider, .osd-window .level {
+  -barlevel-background-color: #413b4b;
+  -barlevel-active-background-color: #ff0051;
+  -barlevel-active-border-color: #ff6380;
+  -barlevel-border-color: #665871;
+  -slider-handle-border-width: 1px;
+  -slider-handle-border-color: #ff4876;
+  color: #ed154a;
+}
+.quick-settings .quick-slider .slider:hover {
+  -barlevel-active-background-color: #ff3c66;
+  color: #ff6583;
+}
+
+/* The left face and right disclosure remain two native targets in one lens. */
+.quick-settings .quick-toggle .quick-toggle-title { text-shadow: 0 1px 1px #1d0611; }
+.quick-settings .quick-toggle .quick-toggle-icon { color: #ece9f2; }
+.quick-settings .quick-toggle.button:checked .quick-toggle-icon { color: #fff8fa; }
+.quick-settings .quick-toggle.button:insensitive .quick-toggle-icon,
+.quick-settings .quick-toggle.button:insensitive .quick-toggle-title { color: #b7acbc; }
+.quick-settings .quick-toggle.button:rtl, .quick-settings .quick-toggle-has-menu:rtl {
+  border-image: url("ruby/tile-off-rtl.svg") 0;
+}
+.quick-settings .quick-toggle.button:rtl:hover, .quick-settings .quick-toggle-has-menu:rtl:hover {
+  border-image: url("ruby/tile-hover-rtl.svg") 0;
+}
+.quick-settings .quick-toggle.button:rtl:checked, .quick-settings .quick-toggle.button:rtl:active,
+.quick-settings .quick-toggle-has-menu:rtl:checked { border-image: url("ruby/tile-on-rtl.svg") 0; }
+.quick-settings .quick-toggle.button:rtl:checked:hover, .quick-settings .quick-toggle-has-menu:rtl:checked:hover {
+  border-image: url("ruby/tile-hot-rtl.svg") 0;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:rtl,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:rtl:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:rtl:checked,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:rtl:active,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:rtl:checked:hover { border-image: none; }
+.quick-settings .quick-toggle-has-menu .quick-toggle-separator,
+.quick-settings .quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: rgba(7,2,9,.40);
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:checked {
+  border-image: url("ruby/arrow-off.svg") 0;
+  background-color: transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  color: #ff89a2;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:checked {
+  border-image: url("ruby/arrow-on.svg") 0;
+  color: white;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:active,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:checked:hover {
+  border-image: url("ruby/arrow-hover.svg") 0;
+  color: white;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:checked:focus {
+  border-image: url("ruby/arrow-focus.svg") 0;
+  box-shadow: inset 0 0 0 2px #fff9fc;
+  color: #fff9fc;
+}
+.quick-settings .quick-toggle-menu-button StIcon, .calendar .pager-button StIcon,
+.quick-settings .quick-slider .icon-button StIcon, .page-navigation-arrow StIcon { icon-size: 17px; }
+.quick-toggle-menu, .quick-toggle-menu:insensitive,
+.popup-menu-content .apps-menu {
+  border-image: url("ruby/tray.svg") 13;
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+.quick-toggle-menu .header { border-color: #472335; }
+.quick-toggle-menu .header .icon { border-image: url("ruby/square-off.svg") 0; background-color: transparent; }
+.quick-toggle-menu .header .icon.active {
+  border-image: url("ruby/square-on.svg") 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+.quick-toggle-menu .header .title { color: #ff7491; }
+.quick-toggle-menu .header .subtitle, .quick-toggle-menu .device-subtitle { color: #cbc3d1; }
+.popup-menu .popup-menu-item .popup-menu-arrow { color: #ff7392; icon-size: 17px; }
+.popup-menu .popup-menu-item:hover .popup-menu-arrow { color: #fff8fa; }
+.popup-menu .popup-menu-item:hover, .popup-menu .popup-menu-item:checked,
+.popup-menu .popup-menu-item:selected, .popup-menu .popup-menu-item.apps-menu-category-item:current,
+.quick-toggle-menu .popup-menu-item:hover, .quick-toggle-menu .popup-menu-item:checked,
+.switcher-list .item-box:selected, .list-search-result:hover {
+  border-image: url("ruby/selected.svg") 11;
+  color: #fff8fa;
+  background-color: transparent;
+  box-shadow: none;
+}
+.popup-menu .popup-menu-item:focus, .popup-menu .popup-menu-item:active,
+.popup-menu .popup-menu-item.apps-menu-category-item:current:focus,
+.quick-toggle-menu .popup-menu-item:focus, .switcher-list .item-box:focus,
+.list-search-result:focus {
+  border-image: url("ruby/focus.svg") 10;
+  background-color: transparent;
+  color: #fff8fa;
+  box-shadow: none;
+}
+
+
+#dash .dash-background, #dashtodockContainer #dash .dash-background {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* The moulded glass contains its own penumbra. Shell can otherwise cast a
+ * rectangular block past the rounded corners of a border image. */
+.popup-menu-content, .candidate-popup-content, .modal-dialog, .switcher-list,
+.osd-window, .notification-banner, .app-folder-dialog { box-shadow: none; }
+.notification-banner { padding: 12px 15px; }
+.notification-banner .message-header .message-source-title,
+.message .message-header .message-source-title { color: #ff8ca5; }
+.message .message-header .event-time { color: #cfc4d3; }
+.message .message-body, .notification-banner .message-body { color: #fff8fa; }
+#calendarArea .message-list { border-color: #452538; }
+#calendarArea .message-list-placeholder {
+  color: #dbcdd9;
+  spacing: 12px;
+}
+#calendarArea .message-list-placeholder StIcon {
+  color: #ff6386;
+  padding: 54px;
+  icon-size: 44px;
+  background-image: url("ruby/chime.svg");
+  background-repeat: no-repeat;
+  background-size: 152px 152px;
+}
+#calendarArea .message-list-clear-button.button,
+#calendarArea .message-list-clear-button.button:insensitive,
+.notification-banner .notification-button {
+  border-image: url("ruby/charge-off.svg") 0;
+  color: #ff7891;
+  box-shadow: none;
+  background-color: transparent;
+}
+#calendarArea .message-list-clear-button.button:insensitive { color: #b1a7b8; }
+#calendarArea .message-list-clear-button.button:focus,
+#calendarArea .message-list-clear-button.button:hover,
+.notification-banner .notification-button:hover,
+.notification-banner .notification-button:focus {
+  border-image: url("ruby/charge-hover.svg") 0;
+  color: white;
+}
+.calendar .calendar-month-header .pager-button {
+  border-image: url("ruby/square-off.svg") 0;
+  color: #ff7f99;
+  background-color: transparent;
+}
+.calendar .calendar-month-header .pager-button:hover,
+.calendar .calendar-month-header .pager-button:focus {
+  border-image: url("ruby/square-hover.svg") 0;
+  color: white;
+}
+.datemenu-popover .datemenu-today-button,
+.datemenu-popover .datemenu-today-button:insensitive {
+  border-image: url("ruby/date.svg") 13;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 10px 16px;
+}
+.datemenu-popover .datemenu-today-button .day-label { color: #ff91aa; }
+.datemenu-popover .datemenu-today-button .date-label { color: #fff2f6; }
+.calendar .calendar-day-heading, .calendar .calendar-day-heading:insensitive {
+  color: #d7c6d5;
+  font-weight: bold;
+}
+.calendar .calendar-day, .calendar .calendar-day.calendar-weekday { color: #ff6987; }
+.calendar .calendar-day.calendar-weekend { color: #ff9ab1; }
+.calendar .calendar-day.calendar-other-month,
+.calendar .calendar-day.calendar-other-month.calendar-weekday,
+.calendar .calendar-day.calendar-other-month.calendar-weekend { color: #a198ab; }
+.calendar .calendar-day:hover, .calendar .calendar-day:focus, .calendar .calendar-day:selected {
+  border-image: url("ruby/square-hover.svg") 0;
+  background-color: transparent;
+  color: white;
+}
+.calendar .calendar-day.calendar-today,
+.calendar .calendar-day.calendar-today:selected {
+  border-image: url("ruby/square-on.svg") 0;
+  color: white;
+  background-color: transparent;
+  box-shadow: none;
+}
+.calendar .calendar-day.calendar-today:hover, .calendar .calendar-day.calendar-today:focus {
+  border-image: url("ruby/square-hot.svg") 0;
+  color: white;
+}
+#calendarArea .events-button, #calendarArea .events-button:insensitive,
+#calendarArea .world-clocks-button, #calendarArea .weather-button,
+.message-list .message, .message-list .message:insensitive {
+  border-image: url("ruby/tray.svg") 13;
+  color: #ff6c8a;
+  background-color: transparent;
+  box-shadow: none;
+}
+#calendarArea .events-button:hover, #calendarArea .events-button:focus,
+#calendarArea .world-clocks-button:hover, #calendarArea .world-clocks-button:focus,
+#calendarArea .weather-button:hover, #calendarArea .weather-button:focus,
+.message-list .message:hover, .message-list .message:focus {
+  border-image: url("ruby/focus.svg") 11;
+  color: white;
+}
+
+/* Overview, search, dock and transient system feedback. Only the overview
+ * group has a backdrop, so revealing the dock never paints over the desktop. */
+#overviewGroup {
+  background-image: url("ruby/overview.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #0a090e;
+}
+#overview { background-color: transparent; }
+.search-entry, .search-entry:hover, .search-entry:indeterminate {
+  border-image: url("ruby/search.svg") 14;
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: #ff5673;
+}
+.search-entry:focus, .search-entry:focus:hover {
+  border-image: url("ruby/focus.svg") 11;
+  background-color: transparent;
+  color: #ff5673;
+  box-shadow: none;
+  border-color: transparent;
+}
+.search-entry .search-entry-icon { color: #ff6785; }
+.search-entry .hint-text { color: #d8cddd; }
+.search-section-content, .app-folder {
+  border-image: url("ruby/tray.svg") 14;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.icon-grid .overview-tile:hover, .icon-grid .overview-tile:focus,
+.grid-search-results .overview-tile:hover, .app-folder:hover {
+  border-image: url("ruby/selected.svg") 12;
+  background-color: transparent;
+  color: #fff8fb;
+  box-shadow: none;
+}
+.icon-grid .overview-tile:focus, .icon-grid .overview-tile:active,
+.icon-grid .overview-tile:selected, .grid-search-results .overview-tile:focus,
+.grid-search-results .overview-tile:selected, .grid-search-results .overview-tile:active,
+.app-folder:focus {
+  border-image: url("ruby/focus.svg") 12;
+  color: #fff8fa;
+  background-color: transparent;
+  box-shadow: none;
+}
+.page-navigation-arrow, .app-folder-dialog .page-navigation-arrow {
+  border-image: url("ruby/square-off.svg") 0;
+  background-color: transparent;
+  border-color: transparent;
+  color: #ff7592;
+}
+.page-navigation-arrow:hover, .app-folder-dialog .page-navigation-arrow:hover,
+.page-navigation-arrow:focus, .app-folder-dialog .page-navigation-arrow:focus {
+  border-image: url("ruby/square-hover.svg") 0;
+  color: white;
+}
+.page-navigation-arrow:active, .app-folder-dialog .page-navigation-arrow:active {
+  border-image: url("ruby/square-on.svg") 0;
+  color: white;
+}
+.page-indicators .page-indicator .page-indicator-icon {
+  background-color: #ff245b;
+  width: 16px;
+  height: 6px;
+  border-radius: 3px;
+  box-shadow: inset 0 1px #ffc8d4;
+}
+.page-indicators .page-indicator { padding: 8px 9px 2px; }
+.window-caption, .dash-label, .screenshot-ui-tooltip {
+  border-color: transparent;
+  background-color: transparent;
+  border-image: url("ruby/caption.svg") 10;
+  color: #ffe9f1;
+  box-shadow: none;
+}
+.osd-window { padding: 17px 22px; }
+.osd-window .level { min-width: 13.6em; }
+.osd-window StIcon { color: #ff7191; }
+.screenshot-ui-panel {
+  border-image: url("ruby/surface.svg") 22;
+  background-color: transparent;
+  border-color: transparent;
+}
+.screenshot-ui-type-button:checked {
+  border-image: url("ruby/selected.svg") 11;
+  color: #fff8fa;
+}
+
+/* Retain GNOME's on/off symbols, sliding handle and checkmark. */
+.toggle-switch, .toggle-switch:hover {
+  background-color: transparent;
+  border-image: url("ruby/toggle-off.svg") 0;
+  box-shadow: none;
+  color: #efe6ee;
+}
+.toggle-switch:checked, .toggle-switch:checked:hover {
+  background-color: transparent;
+  border-image: url("ruby/toggle-on.svg") 0;
+  color: white;
+}
+.toggle-switch .handle, .toggle-switch:checked .handle {
+  background-color: transparent;
+  background-image: url("ruby/thumb.svg");
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+.check-box StIcon, .check-box:hover StIcon {
+  color: transparent;
+  border-color: transparent;
+  background-color: transparent;
+  border-image: url("ruby/check-off.svg") 0;
+}
+.check-box:checked StIcon, .check-box:checked:hover StIcon {
+  color: white;
+  background-color: transparent;
+  border-image: url("ruby/check-on.svg") 0;
+}
+.message-dialog-content .message-dialog-description { color: #decedd; }
+.modal-dialog .modal-dialog-content-box .popup-menu-item { color: #ff86a0; }
+.modal-dialog .modal-dialog-content-box .popup-menu-item:hover {
+  border-image: url("ruby/selected.svg") 11;
+  color: white;
+}
+.modal-dialog .modal-dialog-content-box .check-box StLabel { color: #ff86a0; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button {
+  border-image: url("ruby/action-off.svg") 0;
+  color: #ffe8ef;
+  background-color: transparent;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus {
+  border-image: url("ruby/action-hover.svg") 0;
+  color: white;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default {
+  border-image: url("ruby/action-on.svg") 0;
+  color: white;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default:focus {
+  border-image: url("ruby/action-hot.svg") 0;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button.destructive-action {
+  border-image: none;
+  background-color: #b2192b;
+  color: white;
+}
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:insensitive {
+  border-image: none;
+  background-color: #262934;
+  color: #b1aeba;
+}
+
+
+/* Prism • Copper reflections over graphitic black, without changing hit areas. */
+#panel, #panel:overview {
+  box-shadow: 0 3px 14px rgba(255,0,62,0.36);
+}
+#panel .panel-button .system-monitor-stat-section {
+  background-color: rgba(8,6,12,0.65);
+  box-shadow: inset 0 -1px 0 rgba(255,127,150,.34);
+}
+#panel .panel-button .system-monitor-stat-section-label {
+  color: #ff89a3;
+}
+#panel .panel-button.clock-display .clock {
+  text-shadow: 0 0 5px rgba(255,0,64,.62);
+  color: #ff7c96;
+}
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:checked .clock {
+  color: white;
+}
+#dash .dash-item-container .overview-tile .overview-icon,
+#dashtodockContainer #dash .dash-item-container .app-well-app .overview-icon {
+  transition-duration: 100ms;
+}
+#dash .dash-separator { background-color: #ce3557; box-shadow: 0 0 5px rgba(255,7,71,.62); }
+#dash .app-grid-running-dot, #dash .app-well-app-running-dot, .app-grid-running-dot {
+  background-color: #ff557a;
+  box-shadow: 0 0 6px 1px rgba(255,5,57,.74);
+}
+#dashtodockContainer #dash .dash-item-container .overview-tile:hover .overview-icon,
+#dashtodockContainer #dash .dash-item-container .app-well-app:hover .overview-icon,
+#dash .dash-item-container .show-apps:hover .overview-icon {
+  border-image: url("ruby/halo.svg") 0;
+  background-color: transparent;
+}
+.quick-settings .quick-toggle-title { font-weight: 650; }
+.quick-settings .quick-toggle.button:checked .quick-toggle-subtitle { color: #ffeaf1; }
+.quick-settings .quick-toggle.button:checked .quick-toggle-title {
+  text-shadow: 0 1px 2px #450617;
+}
+.quick-settings .quick-toggle-menu .header .title { font-weight: bold; }
+.quick-settings .quick-toggle-menu .device-subtitle { color: #e0d4db; }
+.quick-settings .quick-slider .slider:hover, .quick-settings .quick-slider .slider:focus {
+  -barlevel-active-background-color: #ff315c;
+  -slider-handle-border-color: #ffacc1;
+}
+#calendarArea .calendar .calendar-day:focus,
+#calendarArea .calendar .calendar-day:hover {
+  border-image: url("ruby/square-hover.svg") 0;
+  background-color: transparent;
+  color: white;
+}
+.popup-menu .popup-sub-menu {
+  background-color: rgba(9,7,13,.78);
+  box-shadow: inset 0 1px rgba(255,92,123,.23);
+}
+.popup-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: #713448;
+  box-shadow: 0 1px #0d040c;
+}
+.tile-preview {
+  background-color: rgba(122,0,32,0.20);
+  border: 1px solid #ff5b7d;
+  box-shadow: inset 0 0 14px 2px rgba(255,0,61,.51);
+}
+.window-preview:focus .window-clone-border, .window-preview:hover .window-clone-border {
+  border-color: #ff6b87;
+  box-shadow: 0 0 11px 2px rgba(255,1,63,.53);
+}

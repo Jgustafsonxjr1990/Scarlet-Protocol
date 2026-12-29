@@ -1,0 +1,65 @@
+#!/bin/sh
+PATH=/usr/bin:/bin
+export PATH
+# Scarlet Protocol GNOME 51 selector: satin | ignition | motion | lighting | status
+set -eu
+
+die() { printf 'scarlet: %s\n' "$1" >&2; exit "${2:-1}"; }
+
+apply_wallpaper() {
+    data=${XDG_DATA_HOME:-${HOME:?HOME is not set}/.local/share}
+    case $data in /*) ;; *) die "data directory is not absolute: $data" ;; esac
+    file=$data/backgrounds/ScarletProtocol10GNOME/$1
+    [ -f "$file" ] && [ -r "$file" ] || die "missing or unreadable: $file"
+    /usr/bin/python3 -I - "$file" <<'PY'
+import sys
+from gi.repository import Gio
+path, schema = sys.argv[1], "org.gnome.desktop.background"
+with open(path, "rb") as f:
+    if f.read(8) != b"\x89PNG\r\n\x1a\n":
+        sys.exit(f"scarlet: not a PNG: {path}")
+if Gio.SettingsBackend.get_default().__gtype__.name == "GMemorySettingsBackend":
+    sys.exit("scarlet: no persistent settings backend; nothing changed")
+uri = Gio.File.new_for_path(path).get_uri()
+want = {"picture-uri": uri, "picture-uri-dark": uri, "picture-options": "zoom"}
+found = Gio.SettingsSchemaSource.get_default().lookup(schema, True)
+if not found or not all(found.has_key(k) for k in want):
+    sys.exit("scarlet: required background keys unavailable; nothing changed")
+s = Gio.Settings.new(schema)
+if not all(s.is_writable(k) for k in want):
+    sys.exit("scarlet: background keys are locked; nothing changed")
+old = {k: s.get_user_value(k) for k in want}
+s.delay()
+if not all([s.set_string(k, v) for k, v in want.items()]):
+    s.revert()
+    sys.exit("scarlet: value rejected; nothing changed")
+s.apply()
+Gio.Settings.sync()
+check = Gio.Settings.new(schema)
+if any(check.get_string(k) != v for k, v in want.items()):
+    for k, v in old.items():
+        s.reset(k) if v is None else s.set_value(k, v)
+    s.apply()
+    Gio.Settings.sync()
+    sys.exit("scarlet: readback mismatch; previous values restore requested")
+print(f"Selected: {path}")
+PY
+}
+
+[ "$#" -eq 1 ] || die "usage: ${0##*/} satin|ignition|studio|motion|prism|lighting|status" 2
+case $1 in
+    satin) apply_wallpaper Satin.png ;;
+    ignition) apply_wallpaper Ignition.png ;;
+    studio) exec "$(dirname "$(readlink -f "$0")")/prism-studio" ;;
+    motion) exec gnome-extensions prefs scarlet-motion@scarletprotocol.local ;;
+    prism) exec gnome-extensions prefs scarlet-ignition@scarletprotocol.local ;;
+    lighting) exec gnome-extensions prefs scarlet-reactive@scarletprotocol.local ;;
+    status)
+        /usr/bin/python3 -I -c 'from gi.repository import Gio
+s = Gio.Settings.new("org.gnome.desktop.background")
+print("Light:", s.get_string("picture-uri")); print("Dark:", s.get_string("picture-uri-dark"))'
+        active=$(gnome-extensions list --active) || die "cannot query extensions"
+        printf 'Active Scarlet extensions:\n'
+        printf '%s\n' "$active" | grep '^scarlet-.*@scarletprotocol\.local$' || echo none ;;
+    *) die "usage: ${0##*/} satin|ignition|studio|motion|prism|lighting|status" 2 ;;
+esac

@@ -1,0 +1,144 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * Scarlet Protocol — Afterglow. One moving highlight in the three ruby signal bars.
+ * Time drives the specular pass only. The bar uses actual boot progress.
+ */
+Window.SetBackgroundTopColor(0.0235,0.0196,0.0353);
+Window.SetBackgroundBottomColor(0.0039,0.0039,0.0118);
+w=Window.GetWidth(); h=Window.GetHeight();
+k=Math.Min(1.25,Math.Min(w/820,h/1210));
+k=Math.Max(0.15,k);
+cx=w/2; cy=h*0.413;
+
+fun texture(name) {
+    src=Image(name);
+    return src.Scale(Math.Max(1,Math.Int(src.GetWidth()*global.k)),Math.Max(1,Math.Int(src.GetHeight()*global.k)));
+}
+fun centered(img,y,z) {
+    out=Sprite(img);
+    out.SetPosition(Math.Int((global.w-img.GetWidth())/2), Math.Int(y-img.GetHeight()/2),z);
+    return out;
+}
+
+halo=centered(texture("halo.png"),cy,0);
+logo=centered(texture("signal.png"),cy,1);
+for (i=0;i<48;i++) {
+    beam[i]=texture("beam-"+i+".png");
+}
+gleam=centered(beam[0],cy,2);
+title=centered(texture("title.png"),h*0.599,3);
+trackImg=texture("track.png");
+track=centered(trackImg,h*0.672,4);
+loadImg=texture("progress.png");
+load=Sprite();
+load.SetPosition(Math.Int(cx-trackImg.GetWidth()/2),Math.Int(h*0.672-loadImg.GetHeight()/2),5);
+sweepImg=texture("sweep.png");
+sweep=centered(sweepImg,h*0.672,6);
+entrybg=centered(texture("field.png"),h*0.784,7);
+entrybg.SetOpacity(0);
+dotImg=Image("dot.png");
+gap=Math.Max(5,Math.Int(k*12));
+dotSize=Math.Max(4,gap-1);
+dotImg=dotImg.Scale(dotSize,dotSize);
+for (i=0;i<32;i++) {
+    dots[i]=Sprite(dotImg);
+    dots[i].SetOpacity(0);
+}
+mode="normal";
+tick=0;
+amount=0;
+previous=-1;
+fun animate() {
+    global.tick=(global.tick+1)%116;
+    n=Math.Min(47,Math.Int(global.tick/2));
+    if (n!=global.previous) {
+        global.gleam.SetImage(global.beam[n]);
+        global.previous=n;
+    }
+    global.gleam.SetOpacity(global.tick<96);
+    global.halo.SetOpacity(0.53+0.34*Math.Sin(global.tick*0.05416));
+    if (global.mode=="normal") {
+        x=global.cx-global.trackImg.GetWidth()/2+(global.trackImg.GetWidth()-global.sweepImg.GetWidth())*global.tick/115;
+        global.sweep.SetX(Math.Int(x));
+        global.sweep.SetOpacity(Math.Sin(global.tick*0.02731));
+    }
+}
+Plymouth.SetRefreshRate(30);
+Plymouth.SetRefreshFunction(animate);
+
+fun progress(duration, fraction) {
+    global.amount=Math.Clamp(fraction,0,1);
+    global.load.SetImage(global.loadImg.Scale(Math.Max(1,Math.Int(global.trackImg.GetWidth()*global.amount)),global.loadImg.GetHeight()));
+}
+Plymouth.SetBootProgressFunction(progress);
+progress(0,0);
+
+fun fitMessage(image,maxWidth) {
+    if (image.GetWidth()>maxWidth) {
+        newHeight=Math.Max(1,Math.Int(image.GetHeight()*maxWidth/image.GetWidth()));
+        return image.Scale(Math.Int(maxWidth),newHeight);
+    }
+    return image;
+}
+fun label(text,y) {
+    icon=Image.Text(text,1,0.91,0.95);
+    return centered(fitMessage(icon,Math.Max(1,global.w-36)),y,40);
+}
+fun hideInfo(txt) {
+    if (global.info) global.info.SetOpacity(0);
+}
+fun infoMessage(txt) {
+    hideInfo(txt);
+    global.info=label(txt,global.h*0.9);
+}
+Plymouth.SetDisplayMessageFunction(infoMessage);
+Plymouth.SetHideMessageFunction(hideInfo);
+
+fun clearInput() {
+    if (global.caption) global.caption.SetOpacity(0);
+    if (global.answer) global.answer.SetOpacity(0);
+    global.entrybg.SetOpacity(0);
+    for(j=0;j<32;j++) global.dots[j].SetOpacity(0);
+}
+fun promptState(text) {
+    clearInput();
+    global.sweep.SetOpacity(0);
+    global.track.SetOpacity(0);
+    global.load.SetOpacity(0);
+    global.entrybg.SetOpacity(1);
+    global.caption=label(text,global.h*0.694);
+}
+fun password(text,bullets) {
+    global.mode="password";
+    promptState(text);
+    count=Math.Min(32,bullets);
+    for(j=0;j<count;j++) {
+        x=global.cx+(j-count/2)*global.gap+(global.gap-global.dotSize)/2;
+        global.dots[j].SetPosition(Math.Int(x), Math.Int(global.h*0.784-global.dotSize/2),20);
+        global.dots[j].SetOpacity(1);
+    }
+}
+fun question(prompt,input) {
+    global.mode="question";
+    promptState(prompt);
+    if (input) {
+        answer=Image.Text(input,1,0.93,0.95);
+        global.answer=centered(fitMessage(answer,Math.Max(1,390*global.k)),global.h*0.784,40);
+    }
+}
+fun normal() {
+    clearInput();
+    global.mode="normal";
+    global.track.SetOpacity(1);
+    global.load.SetOpacity(1);
+}
+fun finished() {
+    normal();
+    hideInfo("");
+    global.gleam.SetOpacity(0);
+    global.sweep.SetOpacity(0);
+}
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetQuitFunction(finished);
+

@@ -1,0 +1,53 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: adw-gtk3-kali
+Source: https://gitlab.com/kalilinux/packages/adw-gtk3-kali
+
+Files: *
+Copyright: lassekongo83
+License: LGPL-2.1
+
+Files:
+ debian/*
+ gtk/src/adw-gtk3/gtk-3.0/assets/close-black@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/close-black.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/close-white@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/close-white.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/kali-headerbar-logo-dark@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/kali-headerbar-logo-dark.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/kali-headerbar-logo-light@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/kali-headerbar-logo-light.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/maximize@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/maximize-dark@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/maximize-dark.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/maximize.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/minimize@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/minimize-dark@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/minimize-dark.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/minimize.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/titlebutton@2.png
+ gtk/src/adw-gtk3/gtk-3.0/assets/titlebutton.png
+ gtk/src/adw-gtk3/gtk-3.0/gtk-dark.scss
+ gtk/src/adw-gtk3/gtk-3.0/gtk.scss
+ gtk/src/adw-gtk3/gtk-3.0/_kali-defaults.scss
+ gtk/src/adw-gtk3/gtk-3.0/_kali-tweaks.scss
+ gtk/src/adw-gtk3/gtk-3.0/meson.build
+Copyright: 2022 Daniel Ruiz de Alegría <daniruiz@kali.org>
+License: LGPL-2.1
+
+License: LGPL-2.1
+ This library is free software; you can redistribute it and/or
+ modify it under the terms of the GNU Lesser General Public
+ License as published by the Free Software Foundation; either
+ version 2.1 of the License, or (at your option) any later version.
+ .
+ This library is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ Lesser General Public License for more details.
+ .
+ You should have received a copy of the GNU Lesser General Public
+ License along with this library; if not, write to the Free Software
+ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ .
+  On Debian systems the full text of the LGPL-2.1 can be found in
+ /usr/share/common-licenses/LGPL-2.1

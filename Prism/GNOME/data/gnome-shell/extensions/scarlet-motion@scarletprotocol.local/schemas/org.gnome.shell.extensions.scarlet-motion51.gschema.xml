@@ -1,0 +1,45 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.scarlet-motion51" path="/org/gnome/shell/extensions/scarlet-motion51/">
+    <key name="ignition" type="b"><default>true</default></key>
+    <key name="recall" type="b"><default>true</default></key>
+    <key name="overdrive" type="b"><default>true</default></key>
+    <key name="inertia" type="b"><default>true</default></key>
+    <key name="contour" type="b"><default>true</default></key>
+    <key name="slipstream" type="b"><default>true</default></key>
+    <key name="transit" type="b"><default>true</default></key>
+    <key name="aperture" type="b"><default>true</default></key>
+    <key name="trail" type="b"><default>true</default></key>
+    <key name="drag" type="b"><default>true</default></key>
+    <key name="clicks" type="b"><default>true</default></key>
+    <key name="panel-sound" type="b"><default>true</default></key>
+    <key name="drag-only" type="b"><default>false</default></key>
+    <key name="trail-length" type="i"><range min="60" max="288"/><default>216</default></key>
+    <key name="trail-life" type="i"><range min="100" max="750"/><default>402</default></key>
+    <key name="click-size" type="i"><range min="14" max="65"/><default>33</default></key>
+    <key name="click-life" type="i"><range min="200" max="1300"/><default>1000</default></key>
+    <key name="intensity" type="i"><range min="0" max="150"/><default>100</default></key>
+    <key name="trail-width" type="i"><range min="10" max="60"/><default>25</default></key>
+    <key name="trail-color" type="s"><default>'#f10004'</default></key>
+    <key name="primary-color" type="s"><default>'#ff1519'</default></key>
+    <key name="secondary-color" type="s"><default>'#e41951'</default></key>
+    <key name="middle-color" type="s"><default>'#ff6384'</default></key>
+    <key name="blackout" type="b"><default>true</default></key>
+    <key name="wake" type="b"><default>true</default></key>
+    <key name="timing" type="i"><range min="70" max="160"/><default>100</default></key>
+    <key name="window-light" type="i"><range min="30" max="150"/><default>100</default></key>
+    <key name="panel-rails" type="b"><default>true</default></key>
+    <key name="prism-sliders" type="b"><default>true</default></key>
+    <key name="drag-distance" type="i"><range min="35" max="150"/><default>100</default></key>
+    <key name="drag-traces" type="i"><range min="1" max="3"/><default>3</default></key>
+    <key name="sweep-direction" type="i"><range min="0" max="4"/><default>0</default></key>
+    <key name="sweep-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="drag-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="launch-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="size-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="dock-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="panel-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="panel-light" type="i"><range min="20" max="150"/><default>100</default></key>
+    <key name="close-time" type="i"><range min="65" max="160"/><default>100</default></key>
+    <key name="restore-time" type="i"><range min="65" max="160"/><default>100</default></key>
+  </schema>
+</schemalist>

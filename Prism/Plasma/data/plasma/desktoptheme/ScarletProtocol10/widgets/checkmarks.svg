@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="16" viewBox="0 0 384 16">
+<defs><linearGradient id="ruby" x2="0" y2="1"><stop offset="0.000000" stop-color="#ffe2e8"/><stop offset="0.166667" stop-color="#ff527d"/><stop offset="0.333333" stop-color="#ff0051"/><stop offset="0.500000" stop-color="#b30036"/><stop offset="0.666667" stop-color="#66001b"/><stop offset="0.833333" stop-color="#bd0037"/><stop offset="1.000000" stop-color="#ff215b"/></linearGradient></defs>
+<g id="checkbox" transform="translate(0 0)"><rect x="0" y="0" width="16" height="16" rx="0" fill="#05050a" opacity="0"/><rect x="1.5" y="1.5" width="13" height="13" rx="4" fill="#b0003a" opacity="1"/><path d="M3.5 8.5l3.1 3.2L13 4.5" stroke="#05050a" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/><path d="M3.5 8.5l3.1 3.2L13 4.5" stroke="#fff4fa" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/></g>
+<g id="radiobutton" transform="translate(20 0)"><rect x="0" y="0" width="16" height="16" rx="0" fill="#05050a" opacity="0"/><circle cx="8" cy="8" r="4.7" fill="url(#ruby)" opacity="1"/></g>
+</svg>

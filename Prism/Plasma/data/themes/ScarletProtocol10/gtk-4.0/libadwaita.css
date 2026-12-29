@@ -1,0 +1,298 @@
+@import url("blackout/frame-gtk4.css");
+
+/* Optional libadwaita palette. Native widget layout is provided by libadwaita. */
+@media (not (prefers-contrast: more)) {
+  :root {
+    --accent-bg-color: #ab0b3e;
+    --accent-fg-color: #ffffff;
+    --accent-color: #ff8097;
+    --window-bg-color: #101116;
+    --window-fg-color: #ff5673;
+    --view-bg-color: #101116;
+    --view-fg-color: #ff5673;
+    --headerbar-bg-color: #0f0e14;
+    --headerbar-fg-color: #ff5673;
+    --headerbar-border-color: #594659;
+    --headerbar-backdrop-color: #101116;
+    --sidebar-bg-color: #111017;
+    --sidebar-fg-color: #ff5673;
+    --sidebar-backdrop-color: #161822;
+    --sidebar-border-color: #343845;
+    --secondary-sidebar-bg-color: #161923;
+    --secondary-sidebar-fg-color: #ff5673;
+    --secondary-sidebar-backdrop-color: #161822;
+    --secondary-sidebar-border-color: #343845;
+    --card-bg-color: #18151d;
+    --card-fg-color: #ff5673;
+    --dialog-bg-color: #131118;
+    --dialog-fg-color: #ff5673;
+    --popover-bg-color: #131118;
+    --popover-fg-color: #ff5673;
+    --thumbnail-bg-color: #222632;
+    --thumbnail-fg-color: #ff5673;
+    --destructive-bg-color: #981c3d;
+    --destructive-fg-color: #ffffff;
+    --destructive-color: #ff7b8c;
+    --success-bg-color: #176032;
+    --success-fg-color: #f0fff4;
+    --success-color: #6ae2ba;
+    --warning-bg-color: #f8bc51;
+    --warning-fg-color: #101116;
+    --warning-color: #ffce83;
+    --error-bg-color: #981c3d;
+    --error-fg-color: #ffffff;
+    --error-color: #ff7b8c;
+  }
+
+/* Scarlet Protocol 10 • window controls */
+
+headerbar, .titlebar {
+  background-color: #101116;
+  background-image: linear-gradient(to bottom, #211922, #0e0e14 38%, #0b0d13);
+  box-shadow: inset 0 1px #ff2044, inset 0 -1px #651629;
+  color: #f8f9ff;
+}
+headerbar:backdrop, .titlebar:backdrop {
+  background-color: #101116;
+  background-image: linear-gradient(to bottom, #252833, #1a1c25 42%, #11131a);
+  box-shadow: inset 0 1px #474c5d, inset 0 -1px #303441;
+  color: #a8afc1;
+}
+windowcontrols > button.image-button {
+  border-radius: 8px;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 34px 34px;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0 1px;
+}
+windowcontrols > button.image-button.close image,
+windowcontrols > button.image-button.minimize image,
+windowcontrols > button.image-button.maximize image { opacity: 0; }
+windowcontrols > button.image-button:focus-visible {
+  outline: 2px solid #ff8097;
+  outline-offset: -2px;
+}
+window headerbar > windowhandle { background-image: none; }
+window.ssd-frame headerbar.default-decoration {
+  box-shadow: inset 0 1px #ff2044, inset 1px 0 #a33559, inset -1px 0 #a33559, inset 0 -1px #651629;
+}
+window.ssd-frame headerbar.default-decoration:backdrop {
+  box-shadow: inset 0 1px #474c5d, inset 0 -1px #303441;
+}
+windowcontrols > button.image-button.minimize { background-image: url("controls/minimize-active.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.minimize:backdrop { background-image: url("controls/minimize-inactive.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.minimize:hover { background-image: url("controls/minimize-hover.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.minimize:active { background-image: url("controls/minimize-pressed.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.maximize { background-image: url("controls/maximize-active.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+window.maximized windowcontrols > button.image-button.maximize { background-image: url("controls/restore-active.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.maximize:backdrop { background-image: url("controls/maximize-inactive.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+window.maximized windowcontrols > button.image-button.maximize:backdrop { background-image: url("controls/restore-inactive.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.maximize:hover { background-image: url("controls/maximize-hover.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+window.maximized windowcontrols > button.image-button.maximize:hover { background-image: url("controls/restore-hover.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.maximize:active { background-image: url("controls/maximize-pressed.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+window.maximized windowcontrols > button.image-button.maximize:active { background-image: url("controls/restore-pressed.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.close { background-image: url("controls/close-active.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.close:backdrop { background-image: url("controls/close-inactive.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.close:hover { background-image: url("controls/close-hover.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+windowcontrols > button.image-button.close:active { background-image: url("controls/close-pressed.svg"); background-position: center; background-repeat: no-repeat; background-size: 34px 34px; }
+
+*:link { color: #ff8093; }
+*:visited { color: #e0a1df; }
+}
+
+@media (not (prefers-contrast: more)) {
+/* Vault • give neutral keys a satin edge and use ruby only for intent. */
+headerbar .title, headerbar .title-1, headerbar .title-2, headerbar .window-title,
+.titlebar .title { color: #f7f8ff; font-weight: bold; }
+headerbar .subtitle, .titlebar .subtitle { color: #c2c8d7; opacity: 1; }
+headerbar:backdrop .title, .titlebar:backdrop .title { color: #bcc2d0; }
+headerbar:backdrop .subtitle, .titlebar:backdrop .subtitle { color: #9ba2b6; }
+headerbar button:not(.titlebutton):not(.destructive-action):not(.suggested-action):not(:disabled) {
+  color: #eef0fb;
+}
+headerbar button.flat:not(.titlebutton):hover:not(:disabled) {
+  background-color: #343947;
+  color: #ffffff;
+  box-shadow: inset 0 1px rgba(255,255,255,0.12);
+}
+headerbar button.flat:not(.titlebutton):checked:not(:disabled) {
+  background-color: #74142b;
+  color: #ffffff;
+  box-shadow: inset 0 -2px #ff3353;
+}
+headerbar button:disabled { color: #9399ab; }
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):not(:disabled):not(:checked):not(:active) {
+  background-color: #19161e;
+  background-image: linear-gradient(to bottom, #393d4d, #2b2e3b 50%, #232633);
+  box-shadow: inset 0 1px rgba(221,227,255,0.19), 0 1px 2px rgba(0,0,0,0.38);
+  color: #f1f3fc;
+  border-color: #101218;
+}
+button.text-button:not(.flat):not(.suggested-action):not(.destructive-action):hover:not(:disabled):not(:checked):not(:active) {
+  background-image: linear-gradient(to bottom, #4b5061, #353948);
+}
+button.suggested-action:not(:disabled) {
+  background-color: #ae0a2c;
+  background-image: linear-gradient(to bottom, #c7193f, #ac0a2c 64%, #920821);
+  border-color: #7a0a24;
+  box-shadow: inset 0 1px #ff5b71, 0 1px 2px rgba(0,0,0,0.42);
+  color: #ffffff;
+}
+button.suggested-action:hover:not(:disabled) { background-image: linear-gradient(to bottom, #d31c41, #b00a2f); }
+button.suggested-action:active:not(:disabled) { background-image: linear-gradient(to bottom, #800522, #a51030); }
+entry:not(:disabled) {
+  color: #f3f5fc;
+  background-color: #0c0e16;
+  border-color: #414656;
+  box-shadow: inset 0 0 0 1px #373b4a, inset 0 2px 4px rgba(0,0,0,0.25);
+  caret-color: #ff4b65;
+}
+entry:focus:not(:disabled) {
+  border-color: #ef2448;
+  box-shadow: inset 0 0 0 1px #ff3457, 0 0 0 2px rgba(247,23,58,0.16);
+}
+entry selection, textview text selection, label selection, selection {
+  color: #ffffff;
+  background-color: #b21033;
+}
+.navigation-sidebar > row, .sidebar row { border-radius: 9px; }
+.navigation-sidebar > row:hover, .sidebar row:hover { background-color: #292d39; }
+.navigation-sidebar > row:selected, .sidebar row:selected {
+  color: white;
+  background-color: #351925;
+  background-image: linear-gradient(to right, #551729, #311d2c);
+  box-shadow: inset 3px 0 #ff2b4b, inset 0 1px rgba(255,121,144,0.12);
+}
+.navigation-sidebar > row:selected:dir(rtl), .sidebar row:selected:dir(rtl) {
+  background-image: linear-gradient(to left, #551729, #311d2c);
+  box-shadow: inset -3px 0 #ff2b4b, inset 0 1px rgba(255,121,144,0.12);
+}
+.navigation-sidebar > row:selected image, .sidebar row:selected image { color: #ff7289; }
+.navigation-sidebar > row:selected:backdrop, .sidebar row:selected:backdrop {
+  background-image: none;
+  background-color: #292b36;
+  box-shadow: inset 3px 0 #73798d;
+}
+.navigation-sidebar > row:selected:backdrop image, .sidebar row:selected:backdrop image { color: #c3c8d7; }
+switch:not(:disabled) {
+  background-image: linear-gradient(to bottom, #252836, #404454);
+  border-color: #585f72;
+  background-color: #363a48;
+  box-shadow: inset 0 1px 3px rgba(2,3,9,0.56), inset 0 -1px rgba(255,255,255,0.12);
+}
+switch:checked:not(:disabled) {
+  background-color: #ba0e35;
+  background-image: linear-gradient(to bottom, #8a0423, #d8163e);
+  border-color: #ef365a;
+  box-shadow: inset 0 0 0 1px #ed3651, inset 0 1px 3px rgba(66,0,9,0.4);
+}
+switch:not(:disabled) > slider, switch:checked:not(:disabled) > slider {
+  background-color: #f7f9ff;
+  background-image: linear-gradient(to bottom, #ffffff, #edeefa 60%, #bfc5d8);
+  border-color: #eceef5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.62);
+}
+switch:hover:not(:disabled) > slider { background-image: linear-gradient(to bottom, #ffffff, #ffffff 60%, #d8dbea); }
+scale > trough, progressbar > trough { background-color: #211922; border-radius: 9px; }
+scale > trough > highlight, progressbar > trough > progress {
+  background-color: #ec1b41;
+  background-image: linear-gradient(to bottom, #ff5a75, #ec123a 58%, #bd082c);
+  border-radius: 9px;
+}
+scale > trough > slider:not(:disabled) {
+  background-color: #f8f4f8;
+  background-image: linear-gradient(to bottom, #ffffff 12%, #e1e5f1 70%, #a5acbf);
+  border-color: #ff4e69;
+  box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 2px #dc1552, 0 2px 4px rgba(0,0,0,0.5);
+}
+scale > trough > slider:hover:not(:disabled) { box-shadow: 0 0 0 2px #ff3b60, 0 0 0 5px rgba(255,35,69,0.17); }
+/* Colour only. GTK owns the overlay scrollbar's negative margins and hit area. */
+scrollbar slider { background-color: #747a8c; }
+scrollbar slider:hover { background-color: #ff6284; }
+scrollbar slider:active { background-color: #ed1a52; }
+spinner { color: #ff4271; }
+/* GNOME 50, including the native split header in Files and Settings. */
+headerbar, .titlebar { min-height: 48px; }
+headerbar > windowhandle > box { padding: 2px 0; }
+windowcontrols { border-spacing: 0; }
+windowcontrols > button.image-button { min-height: 36px; min-width: 36px; padding: 0; margin: 0 1px; }
+windowcontrols > button.image-button:focus-visible { outline: 2px solid #ffc1cb; outline-offset: -1px; }
+windowcontrols > button.image-button image { background: none; box-shadow: none; }
+headerbar .linked button:not(:disabled) { color: #f0f2fa; }
+headerbar .path-bar, headerbar .path-bar-box, headerbar .location-bar {
+  border-radius: 9px; background-color: #101116;
+  box-shadow: inset 0 0 0 1px rgba(193,204,236,0.20), inset 0 2px 4px rgba(0,0,0,0.3);
+}
+entry:focus-within:not(:disabled) {
+  border-color: #ff395a;
+  box-shadow: inset 0 0 0 1px #ff3457, 0 0 0 2px rgba(247,23,58,0.16);
+}
+popover > contents {
+  color: #f8f4f8;
+  background-color: #191c27;
+  box-shadow: 0 0 0 1px #080910, inset 0 1px #4a4e60, 0 6px 18px rgba(0,0,0,0.50);
+}
+popover.menu modelbutton:hover, popover.menu modelbutton:selected {
+  color: #ffffff; background-color: #333746;
+  box-shadow: inset 3px 0 #ff0051;
+}
+.boxed-list, .card {
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), inset 0 1px rgba(211,222,255,0.10), 0 2px 5px rgba(0,0,0,0.18);
+}
+.boxed-list > row.activatable:hover { background-color: #2c303d; }
+.boxed-list > row:selected { background-color: #4d1726; color: #ffffff; }
+.navigation-sidebar > row:not(:selected):not(:disabled) image { color: #c6cde0; }
+.navigation-sidebar > row:selected image, placesview row:selected image { color: #ff788b; }
+gridview.view > child:selected, listview.view > row:selected { background-color: #63142b; color: white; }
+gridview.view > child:selected:backdrop, listview.view > row:selected:backdrop { background-color: #373b49; }
+check:checked:not(:disabled), radio:checked:not(:disabled) {
+  background-color: #bf1134; color: white; border-color: #ef3c5f;
+}
+scale.horizontal > trough, progressbar.horizontal > trough, progressbar.horizontal > trough > progress { min-height: 6px; }
+scale.vertical > trough, progressbar.vertical > trough, progressbar.vertical > trough > progress { min-width: 6px; }
+/* Plain GTK and libadwaita both use rounded entry and action faces.
+   Preserve linked groups, flat actions and native button hit areas. */
+entry.search, searchentry { border-radius: 10px; }
+window button.text-button:not(.flat):not(.circular):not(.linked):not(.image-button) { border-radius: 9px; }
+window .linked > button.text-button:not(.flat):not(.circular):not(.linked):not(.image-button) { border-radius: 3px; }
+window .linked > button.text-button:first-child:not(.flat):not(.image-button) { border-radius: 9px 3px 3px 9px; }
+window .linked > button.text-button:last-child:not(.flat):not(.image-button) { border-radius: 3px 9px 9px 3px; }
+switch:not(:disabled) > slider, switch:checked:not(:disabled) > slider {
+  margin: 2px;
+  min-width: 19px; min-height: 19px;
+}
+.boxed-list row .subtitle, row .subtitle { color: #c0c6d7; opacity: 1; }
+.boxed-list row:disabled .subtitle { opacity: 0.66; }
+
+}
+
+@media (not (prefers-contrast: more)) {
+
+/* Afterglow • the inset remains inside the selected row and leaves its padding unchanged. */
+window headerbar.titlebar, window headerbar, headerbar.titlebar, headerbar {
+  background-image: url("blackout/header-rail-active.svg"), linear-gradient(to bottom,#211922,#0e0e14 39%,#09090e);
+  background-position: center bottom, center;
+  background-size: 32px 10px, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+}
+window headerbar:backdrop, headerbar.titlebar:backdrop, headerbar:backdrop {
+  background-image: url("blackout/header-rail-inactive.svg"), linear-gradient(to bottom,#1b171d,#101116 40%,#0b0b10);
+}
+headerbar .title { color: #ff4567; text-shadow: 0 0 5px rgba(255,0,81,.38); }
+headerbar:backdrop .title { color: #f26c80; }
+menu, popover > contents { box-shadow: 0 0 0 1px rgba(255,0,81,.46), 0 0 9px rgba(255,0,81,.27); }
+window.maximized headerbar, window.tiled headerbar { box-shadow: inset 0 1px #ff0051, inset 0 4px 8px rgba(255,0,81,.22); }
+
+headerbar separator { background-color: #5b485d; }
+headerbar entry:focus-within { border-color: #ff527a; box-shadow: inset 0 -2px #ff3764; }
+switch:checked:not(:disabled) { background-image: linear-gradient(to bottom,#cc1950,#900932); }
+progressbar progress { background-image: linear-gradient(to bottom,#ff7b91,#ff285f 27%,#b20942); }
+.sidebar row:selected:not(:backdrop) { box-shadow: inset 3px 0 #ff6d8e; }
+notebook > header > tabs > tab:checked { box-shadow: inset 0 -2px #ff3a69; }
+}

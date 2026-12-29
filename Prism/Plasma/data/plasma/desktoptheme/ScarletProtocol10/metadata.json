@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "ScarletProtocol10",
+    "Name": "Scarlet Protocol • Afterglow",
+    "Description": "Smoked graphite with ruby light, silver bevels and Classic Slits",
+    "Version": "10.3.0",
+    "License": "CC0-1.0",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  },
+  "KPackageStructure": "Plasma/Theme"
+}

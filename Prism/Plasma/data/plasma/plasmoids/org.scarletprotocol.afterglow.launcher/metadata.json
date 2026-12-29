@@ -1,0 +1,21 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.scarletprotocol.afterglow.launcher",
+    "Name": "Scarlet Protocol • Afterglow Launcher",
+    "Description": "Search applications and settings, browse categories, pin favorites and open folders",
+    "Icon": "start-here-kde",
+    "Version": "10.2.0",
+    "License": "GPL-2.0-or-later",
+    "Category": "Application Launchers",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-Provides": [
+    "org.kde.plasma.launchermenu"
+  ]
+}

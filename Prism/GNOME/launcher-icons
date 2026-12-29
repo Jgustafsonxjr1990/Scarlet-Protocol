@@ -1,0 +1,205 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Let selected launchers that hard-code a picture use their theme icon."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import re
+import stat
+import tempfile
+from pathlib import Path
+from gi.repository import Gio, GLib
+try:
+    from gi.repository import GioUnix
+except ImportError:
+    GioUnix=Gio
+
+ROOT = Path(__file__).resolve().parent
+APPS = Path(GLib.get_user_data_dir()) / 'applications'
+STATE = Path(GLib.get_user_state_dir()) / 'scarlet51/launcher-icons'
+ACTIVE = STATE / 'current.json'
+ART = ROOT / 'data/icons/ScarletProtocol10GNOME/apps'
+SNAP = Path('/var/lib/snapd/desktop/applications')
+IDS = tuple('icloud-for-linux_' + name for name in
+            'calendar contacts drive find keynote mail notes numbers pages photos reminders'.split()
+            ) + ('icloud-mail_icloud-mail','icloud-notes_icloud-notes','gemini-desktop_gemini-desktop')
+
+def require(condition, reason):
+    if not condition:
+        raise RuntimeError(str(reason))
+
+def valid(name):
+    require(re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,220}',name) and
+            not name.endswith('.desktop'), 'Invalid icon name')
+    return name+'.desktop'
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def read(path, owner):
+    require(path.resolve(strict=True)==path and path.is_file(),f'Unexpected file or link at {path}')
+    s=path.stat()
+    require(s.st_uid==owner and s.st_nlink==1 and not s.st_mode&2 and s.st_size<2**20,
+            f'Unexpected owner, links, size or mode at {path}')
+    return path.read_bytes()
+
+def replace(path, data, expected=None, mode=0o600):
+    tmp=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+            tmp=Path(f.name)
+            f.write(data)
+            os.fchmod(f.fileno(),mode)
+            f.flush()
+            os.fsync(f.fileno())
+        if expected is None:
+            os.link(tmp,path)
+        else:
+            require(read(path,os.getuid())==expected, f'Changed while working, preserving {path}')
+            os.replace(tmp,path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+def icon_bytes(data,name):
+    lines=data.splitlines(keepends=True)
+    section=None
+    keys=[]
+    for i,line in enumerate(lines):
+        if line.startswith(b'['):
+            section=line.strip()
+        if section==b'[Desktop Entry]' and line.startswith(b'Icon='):
+            keys.append(i)
+    if len(keys)!=1 or not lines[keys[0]].startswith(b'Icon=/'):
+        return None
+    i=keys[0]
+    old=lines[i]
+    lines[i]=b'Icon='+name.encode('ascii')+old[len(old.rstrip(b'\r\n')):]
+    result=b''.join(lines)
+    require(len(data.splitlines())==len(lines) and
+            sum(a!=b for a,b in zip(data.splitlines(),result.splitlines()))==1, name)
+    return result
+
+def prepare(local):
+    prepared=[]
+    for name in dict.fromkeys([*IDS,*local]):
+        dest=APPS/valid(name)
+        snap=name in IDS
+        src=SNAP/dest.name if snap else dest
+        if not src.is_file():
+            if snap:
+                continue
+            raise RuntimeError(f'Missing local launcher {src}')
+        if snap and (dest.exists() or dest.is_symlink()):
+            print('Skipping existing override',dest.name)
+            continue
+        if not all((ART/d/(name+'.svg')).is_file() for d in ['small','scalable']):
+            print('No art for',name)
+            continue
+        data=read(src,0 if snap else os.getuid())
+        target=icon_bytes(data,name)
+        if not target:
+            print('No absolute main icon to replace',name)
+            continue
+        if snap:
+            require(b'\nX-SnapInstanceName='+name.partition('_')[0].encode()+b'\n' in b'\n'+data+b'\n',
+                    f'Unexpected Snap ID in {name}')
+        entry={'icon':name,'snap':snap,'source':sha(data),'after':sha(target),
+               'mode':0o644 if snap else stat.S_IMODE(src.stat().st_mode)&0o777}
+        prepared.append((entry,data,target))
+    return prepared
+
+def verify(items):
+    for entry in items:
+        name=entry['icon']
+        dest=APPS/valid(name)
+        original=SNAP/dest.name if entry['snap'] else STATE/(dest.name+'.original')
+        before=read(original,0 if entry['snap'] else os.getuid())
+        data=read(dest,os.getuid())
+        require(sha(before)==entry['source'],f'Package changed for {name}. Undo and apply again.')
+        require(data==icon_bytes(before,name) and sha(data)==entry['after'],f'Later edit to {name}')
+        app=GioUnix.DesktopAppInfo.new_from_filename(str(dest))
+        require(app and isinstance(app.get_icon(),Gio.ThemedIcon) and
+                app.get_icon().get_names()[0]==name, f'Gio did not recognize {name}')
+    print('Verified launcher count',len(items))
+
+def undo(items):
+    changes=[]
+    for entry in reversed(items):
+        dest=APPS/valid(entry['icon'])
+        if not dest.exists() and not dest.is_symlink() and entry['snap']:
+            continue
+        data=read(dest,os.getuid())
+        if not entry['snap'] and sha(data)==entry['source']:
+            continue
+        require(sha(data)==entry['after'],f'Preserving later edit to {dest}')
+        original=None
+        if entry['snap']:
+            require(entry['icon'] in IDS,'Unexpected launcher')
+        else:
+            original=read(STATE/(dest.name+'.original'),os.getuid())
+            require(sha(original)==entry['source'],'Backup differs')
+        changes.append((dest,data,original,entry['mode']))
+    for dest,data,original,mode in changes:
+        if original is None:
+            require(read(dest,os.getuid())==data,'Edited during undo')
+            dest.unlink()
+        else:
+            replace(dest,original,data,mode)
+    ACTIVE.unlink()
+    for entry in items:
+        if not entry['snap']:
+            (STATE/(valid(entry['icon'])+'.original')).unlink(missing_ok=True)
+    print('Restored launcher count',len(items))
+
+def main():
+    require(os.getuid()!=0,'Run as your desktop user.')
+    os.umask(0o077)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action',choices=['plan','apply','verify','undo'])
+    parser.add_argument('--local',action='append',default=[],metavar='ICON',
+                        help='Also update a matching user-owned launcher with an absolute Icon key')
+    opts=parser.parse_args()
+    require(APPS.is_absolute() and APPS.resolve()==APPS and STATE.resolve()==STATE,'Unexpected directory link')
+    if opts.action=='plan':
+        for entry,_,_ in prepare(opts.local):
+            print(entry['icon'])
+        return
+    STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
+    APPS.mkdir(parents=True,exist_ok=True,mode=0o755)
+    with (STATE/'lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if ACTIVE.exists() or ACTIVE.is_symlink():
+            items=json.loads(read(ACTIVE,os.getuid()))
+            return undo(items) if opts.action=='undo' else verify(items)
+        if opts.action!='apply':
+            print('No launcher overrides recorded')
+            return
+        prepared=prepare(opts.local)
+        if not prepared:
+            print('No matching launchers')
+            return
+        items=[rec[0] for rec in prepared]
+        for entry,old,_ in prepared:
+            if not entry['snap']:
+                backup=STATE/(valid(entry['icon'])+'.original')
+                if backup.exists():
+                    require(read(backup,os.getuid())==old,'A different backup already exists')
+                else:
+                    replace(backup,old)
+        replace(ACTIVE,json.dumps(items,indent=2).encode())
+        try:
+            for entry,old,new in prepared:
+                dest=APPS/valid(entry['icon'])
+                replace(dest,new,None if entry['snap'] else old,entry['mode'])
+            verify(items)
+        except BaseException:
+            undo(items)
+            raise
+if __name__=='__main__':
+    try:
+        main()
+    except Exception as exc:
+        raise SystemExit(str(exc))

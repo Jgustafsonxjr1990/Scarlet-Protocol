@@ -1,0 +1,155 @@
+/* Scarlet Protocol 10.8. Keep allocated hit targets, keyboard and event cues. */
+#panel .panel-button .system-monitor-stat-section {
+  border-image: url("ruby/counter.svg") 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+#panel .panel-button:hover .system-monitor-stat-section,
+#panel .panel-button:focus .system-monitor-stat-section,
+#panel .panel-button:checked .system-monitor-stat-section {
+  border-image: url("ruby/counter-on.svg") 0;
+}
+#panel .panel-button .system-monitor-stat-section-icon { color: #ffbed0; }
+#panel .panel-button .system-monitor-stat-section-label { color: #ffd1db; }
+#panel .panel-button .clock, #panel .panel-button .power-status StLabel {
+  font-feature-settings: "tnum";
+}
+#panel #panelActivities.panel-button .workspace-dot {
+  box-shadow: inset 0 1px 0 #ffb1c3;
+  background-color: #ff1a51;
+}
+#panel #panelActivities.panel-button:checked .workspace-dot {
+  background-color: #fff2f5;
+}
+#panel .panel-button#panelApplications, #panelLeft .panel-button {
+  color: #ff95aa;
+}
+#panelLeft .panel-button:hover, #panelLeft .panel-button:checked,
+#panelLeft .panel-button:focus { color: #fff7f9; }
+
+/* Dates come from GNOME. Event dots remain native background images. */
+#calendarArea .calendar .calendar-month-header {
+  border-image: url("ruby/month.svg") 0;
+}
+#calendarArea .calendar .calendar-month-label,
+#calendarArea .calendar .calendar-month-label:insensitive {
+  color: #fff2f7;
+  font-weight: bold;
+}
+#calendarArea .calendar .calendar-day-heading {
+  color: #ffc2d2;
+  text-shadow: 0 1px 1px #040309;
+}
+#calendarArea .calendar .calendar-day {
+  border-image: url("ruby/cal-day.svg") 0;
+  background-color: transparent;
+  font-feature-settings: "tnum";
+  color: #ff90a6;
+}
+#calendarArea .calendar .calendar-day.calendar-weekend {
+  border-image: url("ruby/cal-holiday.svg") 0;
+  color: #ffceda;
+}
+#calendarArea .calendar .calendar-day.calendar-other-month {
+  border-image: url("ruby/cal-other.svg") 0;
+  color: #aba0b0;
+}
+#calendarArea .calendar .calendar-day:selected {
+  border-image: url("ruby/cal-selected.svg") 0;
+  color: white;
+}
+#calendarArea .calendar .calendar-day.calendar-today,
+#calendarArea .calendar .calendar-day.calendar-today:selected {
+  border-image: url("ruby/cal-today.svg") 0;
+  color: #fff9fb;
+  text-shadow: 0 1px 2px #310314;
+}
+#calendarArea .calendar .calendar-day:hover, #calendarArea .calendar .calendar-day:focus {
+  border-image: url("ruby/square-hover.svg") 0;
+  color: white;
+}
+#calendarArea .calendar .calendar-day.calendar-today:hover,
+#calendarArea .calendar .calendar-day.calendar-today:focus {
+  border-image: url("ruby/square-hot.svg") 0;
+}
+#calendarArea .calendar .calendar-day.calendar-day-with-events {
+  background-image: url("resource:///org/gnome/shell/theme/calendar-today.svg");
+  background-size: contain;
+}
+#calendarArea .calendar .calendar-day:focus,
+#calendarArea .calendar .pager-button:focus {
+  box-shadow: inset 0 0 0 2px #fff1f6;
+}
+#calendarArea .calendar .calendar-week-number {
+  color: #ffb4c6;
+  background-color: #28151f;
+}
+.datemenu-popover .datemenu-today-button,
+.datemenu-popover .datemenu-today-button:insensitive {
+  border-image: url("ruby/today-plate.svg") 0;
+}
+.datemenu-popover .datemenu-today-button:hover,
+.datemenu-popover .datemenu-today-button:focus {
+  border-image: url("ruby/date.svg") 13;
+}
+
+/* Match the text users type in the app grid to the desktop palette. */
+StEntry.search-entry, StEntry.search-entry:focus, StEntry.search-entry:hover,
+StEntry.search-entry:focus:hover, StEntry.search-entry:indeterminate,
+#overviewGroup .search-entry, #overviewGroup .search-entry:focus,
+#overviewGroup .search-entry:focus:hover {
+  color: #ff5673;
+  caret-color: #ff365d;
+  selection-background-color: #95052f;
+  selected-color: #fff3f7;
+}
+.search-entry .hint-text { color: #eb96a8; }
+.search-entry .search-entry-icon:last-child {
+  border-image: url("ruby/key-close-active.svg") 0;
+  icon-size: 23px;
+  color: transparent;
+}
+.search-entry .search-entry-icon:last-child:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  color: transparent;
+}
+.toggle-switch, .toggle-switch:checked, .toggle-switch:hover,
+.toggle-switch:checked:hover {
+  border-radius: 6px;
+  box-shadow: none;
+}
+.toggle-switch .handle {
+  border-radius: 4px;
+  background-image: url("ruby/thumb-off.svg");
+  background-color: transparent;
+}
+.toggle-switch:checked .handle { background-image: url("ruby/thumb.svg"); }
+.toggle-switch:hover .handle { box-shadow: 0 0 3px #ff1747; }
+.quick-settings .quick-slider .slider {
+  -slider-handle-radius: 10px;
+  -barlevel-height: 8px;
+  -barlevel-overdrive-color: #ffad45;
+  -barlevel-overdrive-separator-width: 2px;
+  color: #ec0b44;
+}
+.quick-settings .quick-slider .slider:hover,
+.quick-settings .quick-slider .slider:focus { color: #ff4469; }
+/* Calibrated rails */
+.quick-settings .quick-slider .slider-bin, .quick-settings .quick-slider .slider-bin:focus {
+  border-image: url("ruby/scale.svg") 0;
+  padding: 9px 11px;
+  box-shadow: none;
+  background-image: url("ruby/scale.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.quick-settings .quick-slider .slider, .quick-settings .quick-slider .slider-bin .slider {
+  -barlevel-height: 10px;
+  -slider-handle-radius: 10px;
+  -barlevel-active-background-color: #ff174b;
+  -barlevel-background-color: #374354;
+  -barlevel-overdrive-color: #ffad45;
+  color: #b4dcf6;
+}
+.quick-settings .quick-slider .slider:hover, .quick-settings .quick-slider .slider-bin .slider:hover,
+.quick-settings .quick-slider .slider-bin .slider:focus { color: #f7fdff; }

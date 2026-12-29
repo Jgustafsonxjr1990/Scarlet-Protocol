@@ -1,0 +1,26 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "kwin6_effect_scarlet_recall",
+    "Name": "Scarlet Protocol 10 — Recall",
+    "Description": "Draw windows into their task buttons with a tapered scarlet reflection, then bring them back.",
+    "Category": "Appearance",
+    "Icon": "preferences-system-windows-effect-squash",
+    "License": "MIT",
+    "Version": "10.3.0",
+    "EnabledByDefault": false,
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  },
+  "X-KDE-Ordering": 60,
+  "X-KWin-Exclusive-Category": "minimize",
+  "org.kde.kwin.effect": {
+    "exclusiveGroup": "minimize"
+  },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js",
+  "X-KDE-ConfigModule": "kcm_kwin4_genericscripted"
+}

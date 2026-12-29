@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Cyberpunk Scarlet Protocol Dashboard",
+  "version": "10.3.0",
+  "description": "Near-black dashboard with soft scarlet reflections, search, a clock, system readings, weather and local workspace tools.",
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Cyberpunk Scarlet Protocol",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "system.cpu",
+    "system.memory"
+  ],
+  "optional_permissions": [
+    "tabs",
+    "nativeMessaging"
+  ],
+  "optional_host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

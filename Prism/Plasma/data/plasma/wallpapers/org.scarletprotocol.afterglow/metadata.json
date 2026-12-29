@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPlugin": {
+    "Id": "org.scarletprotocol.afterglow",
+    "Name": "Scarlet Protocol • Afterglow",
+    "Description": "Cyberpunk city skyline with sweeping scarlet beams, rain, rolling storm clouds and maglev traffic",
+    "Icon": "weather-showers-night",
+    "Version": "10.3.0",
+    "License": "GPL-2.0-or-later",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  }
+}

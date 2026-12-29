@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "KWin/Aurorae",
+  "KPlugin": {
+    "Id": "ScarletProtocol10",
+    "Name": "Scarlet Protocol • Afterglow",
+    "Description": "Smoked graphite, silver bevels, ruby Classic Slits and centered controls",
+    "Version": "10.3.0",
+    "License": "CC0-1.0",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "ink": "#101116", "header": "#0c0c10", "surface": "#46091e",
+  "deep": "#1e0e17", "selection": "#9f0c3c", "rail": "#e41951",
+  "glow": "#ff0051", "type": "#ff5673", "hot": "#ff7f97",
+  "subtle": "#c47f8e", "muted": "#d97285", "silver": "#fff5f7",
+  "gold": "#ffcc63", "amber": "#ff9569", "positive": "#63e5a3",
+  "negative": "#ff5757", "string": "#ffbd92", "symbol": "#ef9fcb",
+  "teal": "#79dac7", "cursor": "#ff365e",
+  "ansi": [
+    "#21141d", "#ff385d", "#54dc9d", "#ffca52",
+    "#d799df", "#fa779f", "#79dac7", "#ffd2d9",
+    "#b58a98", "#ff7075", "#78ffb8", "#ffe699",
+    "#ecb5f2", "#ff98b6", "#abf7e5", "#fff5f7"
+  ]
+}

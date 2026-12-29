@@ -1,0 +1,22 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "kwin6_effect_scarlet_aperture",
+    "Name": "Scarlet Protocol 10 — Aperture",
+    "Description": "Light the leading edge of the launcher, panel flyouts and menus.",
+    "Category": "Appearance",
+    "Icon": "preferences-system-windows-effect",
+    "License": "GPL-2.0-or-later",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ],
+    "Version": "10.3.0",
+    "EnabledByDefault": false
+  },
+  "X-KDE-Ordering": 62,
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js",
+  "X-KDE-ConfigModule": "kcm_kwin4_genericscripted"
+}

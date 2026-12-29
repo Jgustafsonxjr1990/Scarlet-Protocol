@@ -1,0 +1,64 @@
+# event family duration_ms peak_dBFS gesture    time_ms:midi ...
+alarm-clock-elapsed beacon 1450 -15 0 0:74 121:81 430:74 551:81 861:86
+audio-volume-change tactile 102 -27 0 0:62
+battery-caution warning 731 -17 -1 0:62 155:61 342:54
+battery-full link 522 -21 1 0:66 90:73 165:78
+battery-low warning 553 -19 -1 0:64 154:59
+bell-window-system glass 364 -23 0 0:76 12:69
+bell glass 680 -20 0 0:74 6:81
+button-pressed-modifier tactile 128 -26 -1 0:54 26:61
+button-pressed tactile 91 -27 -1 0:57
+button-released tactile 76 -30 1 0:69
+complete-media-burn glass 812 -19 1 0:62 82:69 166:76 204:78
+complete-media-error warning 641 -17 -1 0:66 78:60 240:55
+completion-fail warning 314 -21 -1 0:59 87:54
+completion-partial link 287 -24 0 0:64 68:69
+completion-success glass 391 -22 1 0:69 70:78
+desktop-login velvet 1680 -18 1 0:50 102:57 228:66 410:76 650:81
+desktop-logout-cancel link 490 -22 1 0:62 108:57 194:66
+desktop-logout velvet 1220 -19 -1 0:74 135:69 309:62 462:50
+desktop-screen-lock latch 342 -22 -1 0:62 54:50 82:45
+desktop-screen-unlock latch 439 -22 1 0:50 66:57 114:69
+device-added link 432 -21 1 0:57 65:64 124:69
+device-removed link 404 -22 -1 0:69 71:64 138:57
+dialog-error-critical warning 934 -15 -1 0:57 131:56 300:57 417:50
+dialog-error-serious warning 727 -16 -1 0:64 124:58 290:52
+dialog-error warning 476 -18 -1 0:62 107:56
+dialog-information glass 502 -21 1 0:69 99:76
+dialog-question glass 617 -21 1 0:66 149:73 210:76
+dialog-warning-auth latch 569 -18 0 0:54 55:61 194:60
+dialog-warning warning 578 -18 0 0:69 141:65
+menu-click tactile 79 -29 0 0:64
+menu-popup glide 159 -27 1 0:62 32:74
+message-attention beacon 700 -18 1 0:71 135:78 247:83
+message-highlight glass 556 -20 1 0:74 57:81 157:86
+message-new-email glass 724 -20 1 0:66 104:74 225:81
+message-new-instant glass 445 -21 1 0:71 82:78
+message-sent-instant glide 284 -25 1 0:64 58:76
+message glass 402 -22 0 0:73 42:69
+network-connectivity-established link 534 -22 1 0:59 66:66 138:73 192:78
+network-connectivity-lost link 606 -21 -1 0:78 83:73 188:66 292:59
+outcome-failure warning 480 -20 -1 0:61 128:54
+outcome-success glass 527 -20 1 0:62 80:66 161:74
+power-plug latch 348 -22 1 0:45 39:57 79:64
+power-unplug latch 316 -23 -1 0:64 42:57 89:45
+screen-capture latch 253 -24 0 0:71 24:66 97:59 115:52
+service-login link 388 -23 1 0:62 69:71
+service-logout link 358 -23 -1 0:71 82:62
+suspend-resume velvet 962 -20 1 0:47 126:54 260:66
+suspend-start velvet 896 -21 -1 0:66 140:54 280:47
+system-ready velvet 1310 -18 1 0:50 86:62 201:69 390:78
+system-shutdown velvet 1520 -19 -1 0:69 157:66 363:57 548:50
+theme-demo velvet 2100 -18 1 0:50 112:57 228:66 514:74 704:81 965:76 1102:78
+trash-empty latch 467 -23 -1 0:76 42:69 79:71 138:62 210:50
+window-close glide 184 -26 -1 0:64 51:52
+window-maximized glide 241 -26 1 0:57 50:64 88:69
+window-minimized glide 210 -27 -1 0:69 46:62 88:57
+window-open glide 212 -26 1 0:52 47:64
+window-unminimized glide 201 -27 1 0:57 39:62 75:69
+# Bonus gestures
+panel-open glide 211 -27 1 0:54 48:61
+panel-close glide 175 -28 -1 0:61 46:54
+launcher-open glide 324 -24 1 0:50 50:57 103:66
+core-open velvet 816 -21 1 0:38 61:50 142:57 239:74
+window-focus tactile 68 -32 0 0:59

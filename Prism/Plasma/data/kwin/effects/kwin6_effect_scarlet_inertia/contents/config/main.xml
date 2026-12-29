@@ -1,0 +1,29 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name="" />
+  <group name="">
+    <entry name="Release" type="Int">
+      <label>Coast time (ms)</label>
+      <default>290</default>
+      <min>80</min>
+      <max>820</max>
+    </entry>
+    <entry name="Strength" type="Int">
+      <label>Light intensity (%)</label>
+      <default>88</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+    <entry name="Width" type="Int">
+      <label>Light spread (px)</label>
+      <default>40</default>
+      <min>4</min>
+      <max>90</max>
+    </entry>
+    <entry name="Echo" type="Int">
+      <label>Secondary reflection (%)</label>
+      <default>64</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+  </group>
+</kcfg>

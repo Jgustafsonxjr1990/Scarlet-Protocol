@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name="" />
+  <group name="">
+    <entry name="Duration" type="Int">
+      <label>Slide duration (ms)</label>
+      <default>540</default><min>150</min><max>1100</max>
+    </entry>
+    <entry name="Travel" type="Int">
+      <label>Maximum travel (% of screen)</label>
+      <default>21</default><min>6</min><max>35</max>
+    </entry>
+    <entry name="Strength" type="Int">
+      <label>Edge illumination (%)</label>
+      <default>84</default><min>0</min><max>100</max>
+    </entry>
+  </group>
+</kcfg>

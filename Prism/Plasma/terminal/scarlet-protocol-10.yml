@@ -1,0 +1,110 @@
+# Scarlet Protocol 10 • Black Glass
+colors:
+  background_color: '101116'
+  foreground_color: 'FF5673'
+  cursor_color: 'FF365E'
+  rose: 'FF7F97'
+  edge: 'FF0051'
+  linen: 'FFBD92'
+  muted: 'D97285'
+  black: '21141D'
+  red: 'FF385D'
+  green: '54DC9D'
+  yellow: 'FFCA52'
+  blue: 'D799DF'
+  magenta: 'FA779F'
+  cyan: '79DAC7'
+  white: 'FFD2D9'
+  bright_black: 'B58A98'
+  bright_red: 'FF7075'
+  bright_green: '78FFB8'
+  bright_yellow: 'FFE699'
+  bright_blue: 'ECB5F2'
+  bright_magenta: 'FF98B6'
+  bright_cyan: 'ABF7E5'
+  bright_white: 'FFF5F7'
+
+core:
+  normal_text:
+    foreground: foreground_color
+  regular_file:
+    foreground: foreground_color
+  reset_to_normal:
+    foreground: foreground_color
+  directory:
+    foreground: rose
+    font-style: bold
+  symlink:
+    foreground: cyan
+  multi_hard_link:
+    foreground: bright_magenta
+    font-style: underline
+  fifo:
+    foreground: magenta
+  socket:
+    foreground: bright_cyan
+  door:
+    foreground: cyan
+  block_device:
+    foreground: yellow
+  character_device:
+    foreground: linen
+  broken_symlink:
+    foreground: bright_red
+    font-style: bold
+  missing_symlink_target:
+    foreground: bright_red
+    font-style: underline
+  setuid:
+    foreground: bright_white
+    background: red
+    font-style: bold
+  setgid:
+    foreground: yellow
+    font-style: bold
+  file_with_capability:
+    foreground: bright_red
+    font-style: bold
+  sticky_other_writable:
+    foreground: bright_red
+  other_writable:
+    foreground: yellow
+  sticky:
+    foreground: bright_magenta
+  executable_file:
+    foreground: green
+    font-style: bold
+text:
+  special:
+    foreground: bright_white
+    font-style: bold
+  todo:
+    foreground: yellow
+    font-style: bold
+  licenses:
+    foreground: bright_black
+  configuration:
+    foreground: linen
+  other:
+    foreground: foreground_color
+markup:
+  foreground: bright_magenta
+programming:
+  source:
+    foreground: rose
+  tooling:
+    foreground: magenta
+    continuous-integration:
+      foreground: yellow
+media:
+  foreground: bright_magenta
+office:
+  foreground: linen
+archives:
+  foreground: blue
+  font-style: bold
+executable:
+  foreground: green
+  font-style: bold
+unimportant:
+  foreground: bright_black

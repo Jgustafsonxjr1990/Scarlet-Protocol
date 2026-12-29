@@ -1,0 +1,228 @@
+/* GNOME desktop • keep the top and side screen edges clickable. */
+stage { color: #ff5673; }
+#panel, #panel:overview {
+  height: 36px;
+  background-color: transparent;
+  background-image: url("ruby/panel.svg");
+  background-repeat: repeat;
+  background-size: 512px 36px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.34);
+}
+#panel .panel-button, #panel:overview .panel-button {
+  color: #ff5673;
+  -natural-hpadding: 9px;
+  -minimum-hpadding: 4px;
+  border-radius: 11px;
+  border: 4px solid transparent;
+  transition-duration: 105ms;
+}
+#panel .panel-button .panel-status-indicators-box { spacing: 3px; }
+#panel .panel-button .system-status-icon { icon-size: 16px; margin: 0 2px; }
+#panel .panel-button .panel-status-indicators-box > .system-status-icon { padding: 0; }
+#panel .panel-button:focus, #panel .panel-button:hover,
+#panel:overview .panel-button:focus, #panel:overview .panel-button:hover {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 100px rgba(255,57,98,0.20);
+}
+#panel .panel-button:active, #panel .panel-button:checked,
+#panel:overview .panel-button:active, #panel:overview .panel-button:checked {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 100px #9f0c3c;
+}
+#panel .panel-button.clock-display .clock,
+#panel:overview .panel-button.clock-display .clock {
+  background-color: transparent;
+  border: 0;
+  border-radius: 10px;
+  border-image: url("ruby/time.svg") 0;
+  font-feature-settings: "tnum";
+  padding: 0 3em;
+  margin: 4px 0;
+  color: #ff5673;
+  font-weight: 750;
+  font-size: 1.05em;
+}
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:focus .clock {
+  color: #ff8191;
+  box-shadow: none;
+}
+#panel .panel-button#panelActivities .workspace-dot,
+#panel:overview .panel-button#panelActivities .workspace-dot {
+  background-color: #ff0051;
+  min-height: 6px;
+  min-width: 6px;
+  box-shadow: inset 0 1px rgba(255,255,255,0.35);
+}
+#panel .panel-button#panelActivities StBoxLayout { spacing: 4px; }
+/* Keep ongoing recording and sharing distinct, including when menus open. */
+#panel .panel-button.screen-recording-indicator,
+#panel:overview .panel-button.screen-recording-indicator { color: white; box-shadow: inset 0 0 0 100px #c51a36; }
+#panel .panel-button.screen-sharing-indicator,
+#panel:overview .panel-button.screen-sharing-indicator { color: #171214; box-shadow: inset 0 0 0 100px #ffbf58; }
+
+/* One outer shell per surface. Rows are free of repeated frames. */
+.popup-menu-boxpointer, .candidate-popup-boxpointer { -arrow-rise: 7px; }
+.popup-menu-content, .candidate-popup-content, .modal-dialog, .switcher-list,
+.osd-window, .notification-banner, .app-folder-dialog {
+  color: #ff5673;
+  background-color: transparent;
+  border: 0;
+  border-radius: 14px;
+  border-image: url("ruby/surface.svg") 24;
+  box-shadow: 0 9px 24px 1px rgba(0,0,0,0.62);
+}
+.popup-menu-content, .candidate-popup-content { padding: 11px; }
+.popup-menu-item { border-radius: 9px; color: #ff5673; }
+.popup-menu-item .popup-menu-icon, .popup-menu-item .popup-menu-arrow { color: #c6cbd8; icon-size: 16px; }
+.popup-menu .popup-menu-item:hover, .popup-menu .popup-menu-item:focus,
+.popup-menu .popup-menu-item:selected, .popup-menu .popup-menu-item:checked,
+.popup-sub-menu .popup-menu-item:hover, .popup-sub-menu .popup-menu-item:focus {
+  color: #ffffff;
+  background-color: #221a23;
+  box-shadow: inset 3px 0 #ff0051;
+}
+.popup-menu-item:hover .popup-menu-icon, .popup-menu-item:focus .popup-menu-icon { color: #ff8091; }
+.popup-menu .popup-menu-item:active { background-color: #9f0c3c; color: #ffffff; }
+.popup-menu .popup-sub-menu { background-color: #0a0a0f; border-color: #323542; }
+.popup-separator-menu-item .popup-separator-menu-item-separator { background-color: #383b49; }
+.popup-menu-content .apps-menu { padding: 1px 0 1px 5px; }
+.popup-menu-content .apps-menu:ltr { border-left: 1px solid #383a46; }
+.popup-menu-content .apps-menu:rtl { border-right: 1px solid #383a46; }
+StScrollBar > .vhandle, StScrollBar > .hhandle { background-color: #6d7386; border: 3px solid transparent; border-radius: 8px; }
+StScrollBar > .vhandle:hover, StScrollBar > .hhandle:hover { background-color: #ff4964; }
+StScrollBar > .vhandle:active, StScrollBar > .hhandle:active { background-color: #e8183c; }
+.slider, .level, .quick-settings .slider, .osd-window .level {
+  -barlevel-height: 6px;
+  -barlevel-background-color: #3a3e4b;
+  -barlevel-active-background-color: #ff0051;
+  -barlevel-overdrive-color: #ff9845;
+  -barlevel-border-width: 1px;
+  -barlevel-border-color: #505361;
+  -barlevel-active-border-color: #ff7592;
+  -slider-handle-radius: 7px;
+  -slider-handle-border-width: 1px;
+  -slider-handle-border-color: #ff5673;
+  color: #ffffff;
+}
+.toggle-switch { background-color: #464a57; }
+.toggle-switch:checked { background-color: #9f0c3c; }
+.toggle-switch:checked:hover { background-color: #eb2546; }
+.osd-window { padding: 15px 20px; }
+.osd-window .osd-window-icon { color: #f4f6ff; }
+
+/* Date menu, notification centre and calendar. */
+#calendarArea .message-list { border-color: #373b48; }
+#calendarArea .message-list-placeholder { color: #bac0ce; }
+#calendarArea .message-list-placeholder StIcon { icon-size: 58px; color: #858da2; }
+.datemenu-popover .datemenu-today-button, .datemenu-popover .datemenu-today-button:insensitive {
+  background-color: transparent; color: #ff5673;
+}
+.datemenu-today-button .day-label { color: #ff6d81; }
+.datemenu-today-button .date-label { color: #ff5673; }
+.datemenu-popover .calendar, .datemenu-popover .calendar:insensitive {
+  background-color: transparent; border: none;
+}
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .calendar-month-label:insensitive,
+.calendar .calendar-day-heading, .calendar .calendar-day-heading:insensitive,
+.calendar .calendar-day { background-color: transparent; }
+.calendar .calendar-day-heading, .calendar .calendar-day-heading:insensitive { color: #b2b9c9; }
+.calendar .calendar-day { color: #ff5673; border-radius: 10px; font-size: 0.93em; }
+.calendar .calendar-day.calendar-weekend { color: #ff8798; }
+.calendar .calendar-day.calendar-other-month, .calendar .calendar-day.calendar-other-month.calendar-weekend { color: #878fa3; }
+.calendar .calendar-day:hover, .calendar .calendar-day:focus { background-color: #221a23; color: #ffffff; }
+.calendar .calendar-day.calendar-today, .calendar .calendar-day.calendar-today:selected {
+  color: white;
+  background-color: #9f0c3c;
+  box-shadow: inset 0 1px #ff5a76;
+}
+.calendar .calendar-month-header .pager-button { background-color: #221a23; color: #ff5673; border-radius: 10px; }
+.calendar .calendar-month-header .pager-button:hover { background-color: #3b3e4d; }
+#calendarArea .events-button, #calendarArea .events-button:insensitive,
+#calendarArea .world-clocks-button, #calendarArea .weather-button,
+.message-list .message, .message-list .message:insensitive {
+  background-color: #221a23; color: #ff5673; border-radius: 12px;
+  box-shadow: inset 0 1px #393e4e;
+}
+#calendarArea .events-button .events-box .events-title { color: #e8eaf3; }
+#calendarArea .events-button .events-box .events-list .event-placeholder { color: #afb6c8; }
+#calendarArea .events-button:hover, #calendarArea .world-clocks-button:hover,
+#calendarArea .weather-button:hover, .message-list .message:hover { background-color: #221a23; }
+.notification-banner .message-header { color: #c7cbd9; }
+
+/* Activities and dash. Full-colour app art already has its own bezel. */
+#overviewGroup { background-color: #0a0a0f; }
+#dash .dash-background, #dashtodockContainer #dash .dash-background {
+  background-color: transparent; border: 0;
+  border-radius: 14px; border-image: url("ruby/dock.svg") 23;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.52);
+}
+#dash .dash-item-container .overview-tile .overview-icon,
+#dash .dash-item-container .grid-search-result .overview-icon,
+#dash .dash-item-container .show-apps .overview-icon {
+  color: #edeef9; background-color: transparent; border-radius: 15px;
+}
+#dash .dash-item-container .show-apps:hover .overview-icon,
+#dash .dash-item-container .overview-tile:hover .overview-icon,
+#dash .dash-item-container .overview-tile:focus .overview-icon,
+.overview-tile:hover, .overview-tile:focus, .grid-search-result:hover {
+  background-color: #221a23; color: white;
+}
+#dash .dash-item-container .show-apps:checked .overview-icon,
+#dash .dash-item-container .overview-tile:active .overview-icon,
+.overview-tile:active, .grid-search-result:active { background-color: #75152e; color: white; }
+#dash .app-grid-running-dot, #dash .app-well-app-running-dot, .app-grid-running-dot {
+  background-color: #ff0051; border-radius: 5px; width: 14px; height: 3px;
+}
+.workspace-thumbnail-indicator, .workspace-border { border-color: #ff0051; }
+.dash-label, .window-caption, .screenshot-ui-tooltip {
+  background-color: #0a0a0f; color: #ff5673; border: 1px solid #424757;
+  border-radius: 10px; box-shadow: 0 3px 9px rgba(0,0,0,0.52);
+}
+StEntry, .search-entry {
+  color: #ff5673; background-color: #0a0a0f;
+  selection-background-color: #9f0c3c; selected-color: white;
+  border-color: #414655; caret-color: #ff3a58;
+}
+.search-entry {
+  border-radius: 15px; border: 1px solid transparent;
+  padding: 10px 15px; width: 27em;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.55);
+}
+.search-entry .search-entry-icon { color: #aeb6c9; icon-size: 17px; }
+.search-entry .hint-text { color: #b6bccb; }
+StEntry:focus, .search-entry:focus {
+  border-color: #ff0051; background-color: #151823; color: #ff5673;
+  box-shadow: inset 0 0 0 1px rgba(253,42,74,0.24);
+}
+.search-section-content { background-color: #0a0a0f; color: white; border: 1px solid #383c4b; border-radius: 18px; }
+.list-search-result:hover, .search-provider-icon:hover, .list-search-result:focus { background-color: #221a23; }
+.switcher-list .item-box:selected, .switcher-list .item-box:focus { background-color: #221a23; box-shadow: inset 0 -3px #ff0051; }
+
+#panel:overview .panel-button#panelActivities:checked .workspace-dot, #panel .panel-button#panelActivities:active .workspace-dot { background-color: white; }
+
+/* Overview folders, switcher and dialog buttons. Keep warning and destructive colors. */
+.app-folder { background-color: #0a0a0f; border-radius: 18px; box-shadow: inset 0 1px #3f4351; }
+.app-folder:hover, .app-folder:focus { background-color: #221a23; }
+.overview-tile, .grid-search-result, .app-folder-dialog .overview-tile { color: #ff5673; }
+.overview-tile:highlighted, .overview-tile:checked, .overview-tile:selected,
+.grid-search-result:highlighted, .grid-search-result:selected {
+  background-color: #40202e; color: #ffffff;
+}
+.overview-tile .overview-icon.overview-icon-with-label > StBoxLayout { spacing: 7px; }
+.page-indicator .page-indicator-icon { color: #c7cbd9; }
+.page-indicator:checked .page-indicator-icon { color: #ff0051; }
+.window-close, .screenshot-ui-close-button { color: white; background-color: #222532; border: 1px solid #ff2a4c; }
+.window-close:hover, .screenshot-ui-close-button:hover { background-color: #9f0c3c; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button { border-radius: 10px; color: #ff5673; background-color: #221a23; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover { background-color: #414858; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default { color: white; background-color: #9f0c3c; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default:hover { background-color: #cc1b40; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:insensitive { color: #9ca5b8; background-color: #262934; }
+.modal-dialog .modal-dialog-button-box .modal-dialog-button.destructive-action { color: white; background-color: #b2192b; }
+.switcher-list .item-box:hover { color: #ff5673; background-color: #282c38; }
+.osd-window .osd-window-icon, .osd-window .osd-window-label { color: #f4f6ff; }
+.osd-window .level { min-width: 12em; }
+.popup-menu-content .apps-menu { background-color: #0a0a0f; border-radius: 12px; padding: 4px 6px; }

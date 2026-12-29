@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="800">
+<defs>
+ <radialGradient id="haze">
+  <stop stop-color="#ff0051" stop-opacity=".54"/><stop offset=".19" stop-color="#e41951" stop-opacity=".32"/>
+  <stop offset=".51" stop-color="#e41951" stop-opacity=".115"/><stop offset="1" stop-color="#e41951" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="ruby">
+  <stop stop-color="#ff0051" stop-opacity=".87"/><stop offset=".135" stop-color="#ff0051" stop-opacity=".54"/>
+  <stop offset=".37" stop-color="#ff0051" stop-opacity=".205"/><stop offset="1" stop-color="#ff0051" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="reflection" cx="0" cy=".5" r=".68">
+  <stop stop-color="#ffa8be" stop-opacity=".12"/><stop offset=".24" stop-color="#ff406b" stop-opacity=".087"/>
+  <stop offset="1" stop-color="#e41951" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<ellipse cx="220" cy="400" rx="211" ry="355" fill="url(#haze)" opacity=".65"/>
+<ellipse cx="220" cy="400" rx="50" ry="317" fill="url(#ruby)" opacity=".85"/>
+<ellipse cx="220" cy="400" rx="11" ry="244" fill="url(#ruby)"/>
+<rect x="220" y="0" width="320" height="800" fill="url(#reflection)"/>
+</svg>

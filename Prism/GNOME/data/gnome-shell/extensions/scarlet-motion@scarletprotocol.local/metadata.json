@@ -1,0 +1,13 @@
+{
+  "uuid": "scarlet-motion@scarletprotocol.local",
+  "name": "Scarlet Protocol \u2022 Prism",
+  "description": "Illuminated window motion, overlap reveals, drag trails, menu and pointer lighting for GNOME 51.",
+  "shell-version": [
+    "51"
+  ],
+  "session-modes": [
+    "user"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.scarlet-motion51",
+  "version": 3
+}

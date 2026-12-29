@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPlugin": {
+    "Id": "org.scarletprotocol.instrument",
+    "Name": "Scarlet Protocol • Instrument",
+    "Description": "Red signal lights travel over black titanium. Optional local clock and CPU and memory readouts.",
+    "Icon": "utilities-system-monitor",
+    "Version": "10.3.0",
+    "License": "GPL-2.0-or-later",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  }
+}

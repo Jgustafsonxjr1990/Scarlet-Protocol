@@ -1,0 +1,9 @@
+{
+  "uuid": "scarlet-reactive@scarletprotocol.local",
+  "name": "Scarlet Protocol • Satin",
+  "description": "Satin’s moving twin ruby reflections and Lato clock, behind the desktop. Select Satin.png as the GNOME background. Window reactions now belong to Scarlet Motion.",
+  "shell-version": ["51"],
+  "session-modes": ["user"],
+  "settings-schema": "org.gnome.shell.extensions.scarlet-satin",
+  "version": 2
+}

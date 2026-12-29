@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="11" viewBox="0 0 192 11">
+<title>Prism | Twin etched returns</title>
+<defs>
+<linearGradient id="laser" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#7d042c"/>
+  <stop offset="0.21" stop-color="#ff1f53"/>
+  <stop offset="0.56" stop-color="#ffddb7"/>
+  <stop offset="0.74" stop-color="#ff3151"/>
+  <stop offset="1" stop-color="#d00a37"/>
+</linearGradient>
+<linearGradient id="flash" x2="1" y2="0">
+  <stop offset="0" stop-color="#ff2e6a" stop-opacity="0"/>
+  <stop offset="0.36" stop-color="#ff476e" stop-opacity="0.57"/>
+  <stop offset="0.69" stop-color="#ffebf4"/>
+  <stop offset="0.94" stop-color="#ff124f" stop-opacity="0.58"/>
+  <stop offset="1" stop-color="#ef0457" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M0 2H31L38 9H67L74 2H118L125 9H154L161 2H192" stroke="#04040b" stroke-width="3" fill="none"/>
+<path d="M0 2.5H31L38 9.5H67L74 2.5H118L125 9.5H154L161 2.5H192" stroke="url(#flash)" stroke-opacity=".47" fill="none"/>
+<path d="M38 3H68L64 7H42ZM124 3H154L150 7H128Z" fill="#de1642" opacity=".3"/>
+<path d="M40 4.5H66M126 4.5H152" stroke="url(#flash)" stroke-opacity=".62"/>
+<path d="M76 5.5H116M0 5.5H29M163 5.5H192" stroke="#d7c0d3" stroke-opacity=".27"/>
+<path d="M80 3H113L111 5H82Z" fill="#ce0c3c" opacity=".43"/>
+</svg>

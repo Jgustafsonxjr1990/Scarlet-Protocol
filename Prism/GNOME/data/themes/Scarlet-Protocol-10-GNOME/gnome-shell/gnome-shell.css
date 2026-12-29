@@ -1,0 +1,9 @@
+/* Scarlet Protocol 10.8 • Prism for GNOME 51.
+ * Native Shell widgets retain their actions, labels and accessibility. */
+@import url("vault.css");
+@import url("quick-settings.css");
+@import url("afterglow.css");
+@import url("ruby.css");
+@import url("prism.css");
+@import url("controls.css");
+@import url("insignia.css");

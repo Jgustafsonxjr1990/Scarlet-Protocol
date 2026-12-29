@@ -1,0 +1,15 @@
+[kdeglobals][General]
+ColorScheme=ScarletProtocol10
+
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[plasmarc][Theme]
+name=ScarletProtocol10
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__ScarletProtocol10
+
+[ksplashrc][KSplash]
+Theme=ScarletProtocol10

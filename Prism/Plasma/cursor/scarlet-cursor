@@ -1,0 +1,136 @@
+#!/usr/bin/python3 -B
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Scarlet Protocol pointer lighting for a local composited X11 desktop."""
+import argparse
+import json
+import os
+import re
+import signal
+import sys
+
+from PyQt6.QtCore import QObject, QCoreApplication, Qt, QTimer, pyqtSlot
+from PyQt6.QtDBus import QDBusConnection, QDBusMessage
+
+SERVICE = 'org.scarletprotocol.Cursor'
+PATH = '/Cursor'
+VERSION = '10.3.0'
+
+
+def application():
+    if (os.environ.get('XDG_SESSION_TYPE', 'x11').lower() != 'x11' or
+            not re.fullmatch(r'(?:unix/?)?:\d+(?:\.\d+)?', os.environ.get('DISPLAY', ''))):
+        raise RuntimeError('Scarlet pointer lighting requires a local X11 session.')
+    os.environ.update(QT_QPA_PLATFORM='xcb', QT_SCALE_FACTOR='1',
+                      QT_AUTO_SCREEN_SCALE_FACTOR='0', QT_ENABLE_HIGHDPI_SCALING='0')
+    os.environ.pop('QT_SCREEN_SCALE_FACTORS', None)
+    from PyQt6.QtWidgets import QApplication
+    QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_DisableSessionManager)
+    app = QApplication([sys.argv[0]])
+    app.setApplicationName('Scarlet Cursor')
+    app.setApplicationVersion(VERSION)
+    app.setDesktopFileName('org.scarletprotocol.cursor')
+    return app
+
+
+def request(bus, method):
+    msg = QDBusMessage.createMethodCall(SERVICE, PATH, SERVICE, method)
+    msg.setAutoStartService(False)
+    reply = bus.call(msg, timeout=2500)
+    if reply.type() != QDBusMessage.MessageType.ReplyMessage or not reply.arguments():
+        raise RuntimeError('Pointer light command failed: '+reply.errorName())
+    return reply.arguments()[0]
+
+
+class Controller(QObject):
+    def __init__(self, engine):
+        super().__init__()
+        self.engine = engine
+        self.dialog = None
+
+    @pyqtSlot(result=str)
+    def Status(self):
+        return json.dumps(dict(version=VERSION, running=not self.engine.stopped,
+            state=self.engine.state, overlayVisible=self.engine.surface.isVisible(),
+            reducedMotion=self.engine.light.reduced, enabled=self.engine.options.Enabled,
+            intensity=self.engine.options.Intensity), separators=(',', ':'))
+
+    @pyqtSlot(result=bool)
+    def Reload(self):
+        self.engine.reload()
+        return True
+
+    @pyqtSlot(result=bool)
+    def Stop(self):
+        self.engine.stop()
+        QTimer.singleShot(50, QCoreApplication.quit)
+        return True
+
+    @pyqtSlot(result=bool)
+    def Settings(self):
+        from settings import Dialog
+        if self.dialog is None:
+            self.dialog = Dialog(self.engine.reload)
+        if not self.dialog.isVisible():
+            self.dialog.populate()
+        self.dialog.showNormal()
+        self.dialog.raise_()
+        self.dialog.activateWindow()
+        return True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    command = parser.add_mutually_exclusive_group()
+    for name, text in [('status','Print current state without starting the effect'),
+                       ('stop','Stop just this pointer light'),
+                       ('settings','Edit local pointer light options'),
+                       ('reload','Reload saved options without restarting')]:
+        command.add_argument('--'+name, action='store_true', help=text)
+    args = parser.parse_args()
+    control_only = args.stop or args.status or args.reload
+    app = QCoreApplication([sys.argv[0]]) if control_only else application()
+    bus = QDBusConnection.sessionBus()
+    if not bus.isConnected():
+        raise RuntimeError('The private desktop session bus is unavailable.')
+    running = bus.interface().isServiceRegistered(SERVICE).value()
+    if control_only:
+        if not running:
+            if args.status:
+                print('{"running":false,"state":"stopped"}')
+            return 0 if args.stop else 3
+        if args.status:
+            print(request(bus, 'Status'))
+            return 0
+        return 0 if request(bus, 'Stop' if args.stop else 'Reload') else 1
+    if args.settings:
+        if running:
+            return 0 if request(bus, 'Settings') else 1
+        from settings import Dialog
+        dialog = Dialog(None)
+        dialog.populate()
+        dialog.show()
+        return app.exec()
+    if running:
+        print(request(bus, 'Status'))
+        return 0
+    if not bus.registerService(SERVICE):
+        raise RuntimeError('Cannot claim the pointer light session name.')
+    from overlay import Engine
+    app.setQuitOnLastWindowClosed(False)
+    engine = Engine(bus)
+    controller = Controller(engine)
+    if not bus.registerObject(PATH, SERVICE, controller,
+                              QDBusConnection.RegisterOption.ExportAllSlots):
+        raise RuntimeError('Cannot register pointer light controls.')
+    app.aboutToQuit.connect(engine.stop)
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, lambda *_: app.quit())
+    return app.exec()
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ImportError, RuntimeError, OSError) as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)

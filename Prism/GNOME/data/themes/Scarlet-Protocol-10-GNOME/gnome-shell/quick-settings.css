@@ -1,0 +1,142 @@
+/* Ruby Glass. Scale key width with the text. The height is a lower bound,
+ * so large labels can grow without multiplying the vertical padding. */
+.quick-settings.popup-menu-content { padding: 14px 17px; }
+.quick-settings-grid { spacing-columns: 10px; spacing-rows: 7px; }
+.quick-settings .quick-toggle.button, .quick-settings .quick-toggle-has-menu {
+  border-radius: 13px; color: #ff7894;
+  min-height: 48px; min-width: 13.9em; max-width: 13.9em;
+  background-color: transparent;
+  border-image: url("ruby/tile-off.svg") 0;
+  transition-duration: 100ms;
+}
+.quick-settings .quick-toggle.button:hover,
+.quick-settings .quick-toggle-has-menu:hover { border-image: url("ruby/tile-hover.svg") 0; color: white; }
+.quick-settings .quick-toggle.button:checked,
+.quick-settings .quick-toggle.button:active,
+.quick-settings .quick-toggle-has-menu:checked {
+  border-image: url("ruby/tile-on.svg") 0;
+  color: white;
+}
+.quick-settings .quick-toggle.button:checked:hover, .quick-settings .quick-toggle-has-menu:checked:hover {
+  border-image: url("ruby/tile-hot.svg") 0;
+}
+.quick-settings .quick-toggle.button:focus, .quick-settings .quick-toggle-has-menu:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:focus {
+  box-shadow: inset 0 0 0 2px #ff9ba9 !important;
+}
+.quick-settings .quick-toggle .quick-toggle-icon { color: #d8dcea; icon-size: 1.275em; }
+.quick-settings .quick-toggle:checked .quick-toggle-icon { color: #ffffff; }
+.quick-settings .quick-toggle-subtitle { color: #c6ccde; font-size: 0.89em; }
+.quick-settings .quick-toggle:checked .quick-toggle-subtitle { color: #fff1f4; }
+.quick-settings .quick-toggle > StBoxLayout { padding: 0 1em; spacing: 1.045em; }
+.quick-settings .quick-toggle-has-menu .quick-toggle > StBoxLayout:ltr { padding-right: 5px; }
+.quick-settings .quick-toggle-has-menu .quick-toggle > StBoxLayout:rtl { padding-left: 5px; }
+.quick-settings .quick-toggle-has-menu .quick-toggle.button,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:checked,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:checked:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:active {
+  min-width: auto; max-width: auto; min-height: 0;
+  border-image: none;
+  background-color: transparent;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:ltr { border-radius: 13px 0 0 13px; }
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:rtl { border-radius: 0 13px 13px 0; }
+.quick-settings .quick-toggle-has-menu .quick-toggle.button:last-child { border-radius: 13px; }
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  color: #f9faff; background-color: transparent;
+  padding: 0 9px; margin: 2px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 11px 11px 0; }
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:rtl { border-radius: 11px 0 0 11px; }
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:active { background-color: rgba(255,255,255,0.13); }
+.quick-settings .quick-toggle-has-menu .quick-toggle-separator {
+  margin: 9px 0; background-color: rgba(225,229,255,0.22);
+}
+.quick-settings .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: rgba(255,255,255,0.37); }
+.quick-settings .quick-toggle.button:insensitive, .quick-settings .quick-toggle-has-menu:insensitive {
+  color: #acb0c0;
+}
+.quick-settings .quick-settings-system-item > StBoxLayout {
+  spacing: 8px; padding: 0 0 8px;
+  border-bottom: 1px solid #353946;
+}
+.quick-settings .quick-settings-system-item .power-item {
+  min-height: 37px; min-width: 0; max-width: 9em;
+  border-image: none; background-color: #0a0a0f; color: #ff5673;
+  border: 1px solid #393e4b; border-radius: 12px;
+}
+.quick-settings .quick-settings-system-item .power-item:hover { background-color: #2c303d; border-color: #626879; }
+.quick-settings .quick-settings-system-item .power-item .quick-toggle-icon { color: #ff7084; }
+.quick-settings .quick-settings-system-item .icon-button {
+  padding: 10px; border-radius: 12px;
+  background-color: transparent; border-image: url("ruby/square-off.svg") 0; color: #ff5673;
+}
+.quick-settings .quick-settings-system-item .icon-button StIcon { icon-size: 18px; }
+.quick-settings .quick-settings-system-item .icon-button:last-child { color: #ff8195; }
+.quick-settings .quick-settings-system-item .icon-button:hover { border-image: url("ruby/square-hover.svg") 0; color: white; }
+.quick-settings .quick-settings-system-item .icon-button:last-child:hover,
+.quick-settings .quick-settings-system-item .icon-button:active { border-image: url("ruby/square-on.svg") 0; color: white; }
+.quick-settings .quick-settings-system-item .icon-button:focus,
+.quick-settings .quick-slider .icon-button:focus,
+.quick-settings .quick-slider .slider-bin:focus { box-shadow: inset 0 0 0 2px #ff859b !important; }
+.quick-settings .quick-slider .icon-button { border-radius: 10px; color: #ff5673; padding: 8px; }
+.quick-settings .quick-slider .icon-button:hover { background-color: #221a23; }
+.quick-settings .quick-slider .slider-bin {
+  padding: 8px 10px; background-color: #0a0a0f; border-radius: 12px;
+  border: 1px solid #303342;
+}
+.quick-toggle-menu, .quick-toggle-menu:insensitive {
+  padding: 5px 10px; margin: 5px 0 0;
+  color: #ff5673; background-color: #0a0a0f;
+  border: 1px solid #373b47; border-radius: 14px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+}
+.quick-toggle-menu .header {
+  padding: 5px 7px 10px; margin: 0 0 5px;
+  border-bottom: 1px solid #303441;
+  spacing-columns: 10px;
+}
+.quick-toggle-menu .header .title { color: #ff5673; font-size: 1.13em; font-weight: bold; }
+.quick-toggle-menu .header .subtitle, .quick-toggle-menu .device-subtitle { color: #bac1d2; }
+.quick-toggle-menu .header .icon {
+  icon-size: 18px; padding: 9px; color: #e1e5f2;
+  border-radius: 11px; background-color: #221a23;
+}
+.quick-toggle-menu .header .icon.active { color: white; background-color: #9f0c3c; box-shadow: inset 0 1px #ff6580; }
+.quick-toggle-menu .popup-menu-item {
+  color: #ff5673;
+  border-radius: 9px; padding: 5px 10px; margin: 1px 0;
+  min-height: 23px; spacing: 10px;
+}
+.quick-toggle-menu .popup-menu-item:hover, .quick-toggle-menu .popup-menu-item:focus,
+.quick-toggle-menu .popup-menu-item:selected, .quick-toggle-menu .popup-menu-item:active {
+  color: #ffffff;
+  background-color: #221a23; box-shadow: inset 3px 0 #ff0051;
+}
+.quick-toggle-menu .popup-menu-item:focus { box-shadow: inset 0 0 0 2px #ff8195 !important; }
+.quick-toggle-menu .popup-menu-item:checked { color: #ffffff; background-color: #451525; }
+.quick-toggle-menu .nm-network-item .popup-menu-icon, .quick-toggle-menu .bt-device-item .popup-menu-icon { color: #d6dbee; }
+.quick-toggle-menu .nm-network-item > .popup-menu-icon:last-child { color: #ff667f; }
+.quick-toggle-menu .nm-network-item .wireless-secure-icon { icon-size: 9px; color: #f0eaf2; }
+.quick-toggle-menu .bt-menu-placeholder.popup-menu-item { padding: 14px; color: #bdc4d7; }
+.quick-toggle-menu .popup-menu-item.popup-separator-menu-item { min-height: 0; padding: 3px 7px; }
+.quick-settings .quick-slider .icon-button.flat { background-color: transparent; color: #e5e9f6; }
+.quick-settings .quick-slider .icon-button.flat:hover { background-color: #221a23; color: #ffffff; }
+.quick-settings .quick-slider .icon-button.flat:focus { background-color: #272b38; }
+
+/* Inset keyboard cue stays visible on the lit and unlit halves of a split key. */
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:focus,
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:checked:focus {
+  color: white; background-color: rgba(252,244,255,0.23);
+  box-shadow: inset 0 0 0 2px #fff6f7 !important;
+}
+
+/* GNOME displays up to eight access points above the other toggle rows. */
+.quick-toggle-menu .nm-network-item.popup-menu-item {
+  min-height: 24px; padding: 0 10px; margin: 0;
+}
+.quick-toggle-menu .header { padding: 2px 7px 3px; margin: 0 0 2px; }
+.quick-toggle-menu .header .icon { padding: 6px; }

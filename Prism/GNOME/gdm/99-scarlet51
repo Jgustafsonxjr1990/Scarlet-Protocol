@@ -1,0 +1,11 @@
+[org/gnome/login-screen]
+logo='/usr/local/share/scarlet51/gdm/mark.svg'
+
+[org/gnome/desktop/interface]
+accent-color='red'
+color-scheme='prefer-dark'
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/local/share/scarlet51/gdm/Ignition.png'
+picture-uri-dark='file:///usr/local/share/scarlet51/gdm/Ignition.png'
+picture-options='zoom'

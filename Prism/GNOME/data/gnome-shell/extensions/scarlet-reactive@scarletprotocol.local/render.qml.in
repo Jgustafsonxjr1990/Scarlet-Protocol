@@ -1,0 +1,75 @@
+import QtQuick
+import QtTest
+import "@SOURCE@" as Original
+Item {
+    id: root
+    width: 3840; height: 2400
+    Item {
+        id: scene
+        width: root.width; height: root.height
+        Original.Satin {
+            id: body
+            anchors.fill: parent
+            playing: false; speed: 3; position: 1; glow: 30; clock: false
+        }
+        Original.ScarletRim { strength: body.energy }
+    }
+    Item {
+        id: reflection
+        width: 1664
+        height: 1320
+        property real unit: 2560/1400
+        property real origin: 768
+        property real span: 1920
+        property real skew: 0.46630766
+        transformOrigin: Item.TopLeft
+        Item {
+            anchors.fill: parent
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(1, -reflection.skew, 0, reflection.skew * reflection.height / 2,
+                                     0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+            }
+            Image {
+                source: "@SOURCE@/spill.svg"
+                width: 540 * reflection.unit
+                height: reflection.span * .68
+                x: reflection.origin - 220 * reflection.unit
+                y: parent.height / 2 - height / 2
+                opacity: .87
+            }
+            Image {
+                source: "@SOURCE@/specular.svg"
+                width: 19 * reflection.unit
+                height: reflection.span * .60
+                x: reflection.origin + .95 * reflection.unit - width / 2
+                y: parent.height / 2 - height * .517
+                sourceSize: Qt.size(48,1440)
+            }
+        }
+    }
+    TestCase {
+        name: "SatinQtRender"; when: windowShown
+        property bool finished: false
+        function snapshot(item, filename){
+            finished=false
+            verify(item.grabToImage(function(result) {finished=result.saveToFile(filename)}))
+            tryCompare(this,"finished",true,12500)
+        }
+        function test_export() {
+            tryCompare(body,"ready",true,3000)
+            let n=0
+            for (const child of body.children) {
+                for (const c of child.children) {
+                    if (c.source && (c.source.toString().endsWith("spill.svg") || c.source.toString().endsWith("specular.svg"))) {
+                        c.visible=false
+                        n++
+                    }
+                }
+            }
+            compare(n,4)
+            wait(120)
+            snapshot(scene,"@BACKGROUNDS@/Satin.png")
+            snapshot(reflection,"@EXTENSION@/Reflection.png")
+        }
+    }
+}

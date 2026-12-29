@@ -1,0 +1,326 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Scarlet Protocol 10.8 desktop effect controls for GNOME 51."""
+from pathlib import Path
+import json
+import os
+import re
+import sys
+import tempfile
+
+import gi
+gi.require_version('Gtk','4.0')
+gi.require_version('Adw','1')
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+
+ROOT=Path(__file__).resolve().parent
+EXT=ROOT/'data/gnome-shell/extensions'
+ID='io.github.ScarletProtocol.Prism'
+PROFILE=Path(GLib.get_user_state_dir())/'scarlet51/Prism-profile.json'
+SCHEMAS={'motion':'scarlet-motion','glass':'scarlet-ignition','satin':'scarlet-reactive'}
+TIMES=['launch-time','close-time','sweep-time','drag-time','dock-time','restore-time','size-time','panel-time']
+EFFECTS=['ignition','blackout','recall','overdrive','inertia','wake','contour','slipstream',
+         'transit','panel-rails','aperture','trail','drag','clicks']
+SIZES={'timing':5,'window-light':5,'drag-distance':5,'panel-light':5,'speed':5,
+       'brightness':5,'intensity':5,'trail-length':4,'trail-life':10,'click-life':20,
+       **{k:5 for k in TIMES}}
+PRESETS={
+    'Cruise':({'timing':80,'window-light':70,'drag-distance':55,'drag-traces':1,
+               'panel-light':55,'trail':False,'transit':False,'intensity':55},
+              {'speed':65,'brightness':80,'fps':15,'rain':False}),
+    'Prism':({},{}),
+    'Overdrive':({'timing':115,'window-light':135,'drag-distance':140,'drag-traces':3,
+                  'panel-light':130,'intensity':120,'sweep-time':120},
+                 {'speed':135,'brightness':120,'fps':30}),
+    'Still':({**dict.fromkeys(EFFECTS,False),'panel-sound':False},{'animated':False}),
+}
+
+def configure():
+    result={}
+    for name,ident in SCHEMAS.items():
+        path=EXT/(ident+'@scarletprotocol.local')
+        app=json.loads((path/'metadata.json').read_text())
+        source=Gio.SettingsSchemaSource.new_from_directory(str(path/'schemas'),None,False)
+        schema=source.lookup(app['settings-schema'],False)
+        if not schema:
+            raise RuntimeError(f'Cannot read settings for {ident}')
+        result[name]=Gio.Settings.new_full(schema,None,None)
+    return result
+
+def state(store,default=False):
+    return {name:{k:(obj.get_default_value(k) if default else obj.get_value(k)).unpack()
+                  for k in sorted(obj.props.settings_schema.list_keys())}
+            for name,obj in store.items()}
+
+def preset(store,name):
+    motion,glass=PRESETS[name]
+    defaults=state(store,True)
+    choices={k:defaults['motion'][k] for k in EFFECTS+TIMES+['timing','window-light','drag-traces',
+            'drag-distance','panel-light','intensity','sweep-direction','drag-only','panel-sound']}
+    return {'motion':{**choices,**motion},'glass':{**defaults['glass'],**glass},
+            'satin':{'reduce-motion':name=='Still'}}
+
+def apply(store,values,reset=False):
+    """Validate every key before changing any of the three extension schemas."""
+    checked=[]
+    for name,options in values.items():
+        s=store[name]
+        for key,value in options.items():
+            schema=s.props.settings_schema
+            if not schema.has_key(key) or not s.is_writable(key):
+                raise ValueError('Unavailable preference '+key)
+            default=s.get_default_value(key)
+            if type(value) is not type(default.unpack()):
+                raise ValueError('Invalid type for '+key)
+            if key.endswith('-color') and not re.fullmatch('#[0-9a-fA-F]{6}',value):
+                raise ValueError('Invalid color')
+            goal=GLib.Variant(default.get_type_string(),value)
+            if not schema.get_key(key).range_check(goal):
+                raise ValueError('Out of range '+key)
+            checked.append((s,key,goal,s.get_user_value(key)))
+    completed=[]
+    try:
+        for s,k,v,old in checked:
+            if reset:
+                s.reset(k)
+            elif not s.get_value(k).equal(v) and not s.set_value(k,v):
+                raise RuntimeError('Rejected '+k)
+            completed.append((s,k,old))
+        Gio.Settings.sync()
+        if any(not s.get_value(k).equal(v) for s,k,v,_ in checked):
+            raise RuntimeError('Settings readback failed')
+    except Exception:
+        for s,k,old in reversed(completed):
+            if old is None:s.reset(k)
+            else:s.set_value(k,old)
+        Gio.Settings.sync()
+        raise
+
+def save_profile(data):
+    PROFILE.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if PROFILE.is_symlink():
+        raise ValueError('Profile is a symbolic link')
+    with tempfile.NamedTemporaryFile(mode='w',dir=PROFILE.parent,delete=False) as f:
+        json.dump({'version':1,'preferences':data},f,indent=2)
+    os.replace(f.name,PROFILE)
+
+def read_profile():
+    if PROFILE.is_symlink() or PROFILE.stat().st_size>65536:
+        raise ValueError('Cannot load this profile')
+    obj=json.loads(PROFILE.read_text())
+    if obj['version']!=1:
+        raise ValueError('Unknown profile version')
+    return obj['preferences']
+
+def launcher():
+    path=str(ROOT/'prism-studio')
+    if any(c in path for c in '\n\r\t'):
+        raise ValueError('Unexpected path')
+    quoted=''.join(('\\\\'+c if c in '"$\x60' else '\\\\\\\\' if c=='\\' else
+                    '%%' if c=='%' else c) for c in path)
+    return ('[Desktop Entry]\nType=Application\nName=Scarlet Protocol\n'
+            'GenericName=Desktop effects\nComment=Adjust window motion, pointer light and wallpaper\n'
+            'Exec="'+quoted+'"\nIcon=scarlet-protocol-prism\nTerminal=false\n'
+            'StartupNotify=true\nStartupWMClass='+ID+'\nCategories=Settings;DesktopSettings;\n'
+            'Keywords=Scarlet;Prism;Wallpaper;Motion;Lighting;Sliders;Drag;\n')
+
+class Studio(Adw.Application):
+    __gtype_name__="ScarletPrismStudio"
+    def __init__(self):
+        super().__init__(application_id=ID)
+        self.store=configure()
+        self.swatches=[]
+        self.windows={}
+        self.previous=None
+
+    def toast(self,message):
+        self.win.add_toast(Adw.Toast.new(message))
+
+    def run_action(self,button,kind):
+        try:
+            now=state(self.store)
+            if kind=='Save':
+                save_profile(now)
+                self.restore.set_sensitive(True)
+                self.toast('Saved your effect settings')
+                return
+            if kind=='Undo':
+                target=self.previous
+                if target is None:return
+            elif kind=='Restore':
+                target=read_profile()
+            elif kind=='Reset':
+                target=state(self.store,True)
+            else:
+                target=preset(self.store,kind)
+            apply(self.store,target,kind=='Reset')
+            self.previous=now
+            self.revert.set_sensitive(True)
+            self.toast({'Undo':'Previous settings restored','Restore':'Your saved settings are active',
+                        'Reset':'Factory effect settings restored'}.get(kind,kind+' is active'))
+        except (KeyError,ValueError,RuntimeError,TypeError,OSError,GLib.Error) as error:
+            self.toast(str(error))
+
+    def page(self,title,icon):
+        page=Adw.PreferencesPage(title=title,icon_name=icon)
+        self.win.add(page)
+        self.windows[title]=page
+        return page
+
+    def group(self,page,title,description=''):
+        group=Adw.PreferencesGroup(title=title,description=description or None)
+        page.add(group)
+        return group
+
+    def entries(self,group,settings,rows):
+        obj=self.store[settings]
+        for key,title,*args in rows:
+            kind=obj.get_default_value(key).get_type_string()
+            if kind=='b':
+                row=Adw.SwitchRow(title=title)
+                obj.bind(key,row,'active',Gio.SettingsBindFlags.DEFAULT)
+            elif key=='sweep-direction':
+                row=Adw.ComboRow(title=title,model=Gtk.StringList.new(
+                    ['Follow the windows','From the left','From the right','From the top','From the bottom']))
+                obj.bind(key,row,'selected',Gio.SettingsBindFlags.DEFAULT)
+            elif kind=='i':
+                lo,hi=obj.props.settings_schema.get_key(key).get_range().unpack()[1]
+                increment=1 if settings=='satin' else SIZES.get(key,1)
+                row=Adw.SpinRow.new_with_range(lo,hi,increment)
+                row.set_title(title)
+                obj.bind(key,row,'value',Gio.SettingsBindFlags.DEFAULT)
+            elif kind=='s' and key.endswith('-color'):
+                row=Adw.ActionRow(title=title)
+                swatch=Gtk.ColorDialogButton(dialog=Gtk.ColorDialog(with_alpha=False),valign=Gtk.Align.CENTER)
+                def update(*_,k=key,sw=swatch,source=obj):
+                    color=Gdk.RGBA()
+                    if color.parse(source.get_string(k)):
+                        sw.set_rgba(color)
+                def set_color(sw,_,k=key,source=obj):
+                    c=sw.get_rgba()
+                    value='#'+''.join(f'{round(v*255):02x}' for v in [c.red,c.green,c.blue])
+                    if value!=source.get_string(k).lower():
+                        source.set_string(k,value)
+                update()
+                obj.connect('changed::'+key,update)
+                swatch.connect('notify::rgba',set_color)
+                row.add_suffix(swatch)
+                row.set_activatable_widget(swatch)
+            else:
+                raise ValueError(key)
+            if args:row.set_subtitle(args[0])
+            group.add(row)
+
+    def buttons(self,group,specs):
+        box=Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,spacing=9,homogeneous=True)
+        group.add(box)
+        for key,label in specs:
+            button=Gtk.Button(label=label,hexpand=True)
+            button.add_css_class('prism-key')
+            button.connect('clicked',self.run_action,key)
+            if key=='Undo':
+                self.revert=button
+                button.set_sensitive(False)
+            if key=='Restore':
+                self.restore=button
+                button.set_sensitive(PROFILE.is_file())
+            if key=='Reset':button.add_css_class('destructive-action')
+            box.append(button)
+
+    def do_activate(self):
+        if getattr(self,'win',None) and self.win.get_application():
+            self.win.present()
+            return
+        self.win=Adw.PreferencesWindow(application=self,title='Scarlet Protocol',search_enabled=True)
+        self.win.set_default_size(740,675)
+        self.win.set_icon_name('scarlet-protocol-prism')
+        self.win.add_css_class('prism-studio')
+        self.get_style_manager().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        css=Gtk.CssProvider()
+        photo=(ROOT/'data/backgrounds/Ignition.png').as_uri()
+        css.load_from_string("""
+        .prism-studio .prism-head {
+          background-image: linear-gradient(90deg,rgba(9,6,13,.88),rgba(14,4,13,.60) 39%,transparent 74%), url("%s");
+          background-size: cover;
+          background-position: center,center 57%;
+          border-radius: 14px;
+          box-shadow: inset 0 0 0 1px #8f334d, inset 0 2px #fa476d;
+          padding: 22px 24px;
+        }
+        .prism-studio .prism-head label { color: #fff4f7; text-shadow: 0 2px 3px #060408; }
+        .prism-studio .prism-head .prism-code { color:#ff6885; font-weight:800; letter-spacing:2px; }
+        .prism-studio button.prism-key { padding: 9px; }
+        """.replace("%s",photo))
+        Gtk.StyleContext.add_provider_for_display(self.win.get_display(),css,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION+20)
+        home=self.page('Prism','preferences-desktop-appearance-symbolic')
+        first=self.group(home,'')
+        head=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=6)
+        head.add_css_class('prism-head')
+        for title,style in [('SCARLET PROTOCOL    /    10.8','prism-code'),('Prism','title-1'),('Desktop effects','body')]:
+            line=Gtk.Label(label=title,xalign=0)
+            line.add_css_class(style)
+            head.append(line)
+        first.add(head)
+        self.buttons(self.group(home,'Presets','Choose a lighter touch, the original balance, brighter trails or a still desktop.'),
+                     [('Cruise','Cruise'),('Prism','Prism'),('Overdrive','Overdrive'),('Still','Still')])
+        self.entries(self.group(home,'Light and motion','Changes apply immediately once the extensions have loaded. GNOME reduced motion takes priority.'),'motion',[
+            ('window-light','Window glow (%)'),('timing','Animation duration (%)','Smaller values play faster.'),
+            ('panel-light','Panel glow (%)'),('prism-sliders','Illuminated sliders','Fit the brightness and volume controls with a three-slit handle.')])
+        self.buttons(self.group(home,'My settings','Save one personal setup. Undo swaps the most recent preset or reset with the settings you had before.'),
+                     [('Save','Save'),('Restore','Load'),('Undo','Undo'),('Reset','Reset')])
+        desk=self.page('Windows','preferences-system-windows-symbolic')
+        self.entries(self.group(desk,'Drag and resize'),'motion',[
+            ('inertia','Moving edge','Light the leading edge of the window and show a ruler while resizing.'),
+            ('wake','Trailing corners','Leave illuminated brackets behind the moving frame.'),
+            ('drag-traces','Sets of corners'),('drag-distance','Trail distance (%)'),('drag-time','Fade duration (%)')])
+        self.entries(self.group(desk,'Focus and overlap'),'motion',[
+            ('slipstream','Reveal an overlapping window','Sweep across just the overlap when you bring a window forward.'),
+            ('sweep-direction','Direction'),('contour','Edge glow on focus'),('sweep-time','Sweep duration (%)')])
+        self.entries(self.group(desk,'Window actions','Per-action durations multiply the main timing. Each effect stays within 65–175% of its original duration.'),'motion',[
+            ('ignition','Open'),('launch-time','Open duration (%)'),('blackout','Shutter on close'),('close-time','Close duration (%)'),
+            ('recall','Fold into three slits'),('dock-time','Minimize duration (%)'),('restore-time','Restore duration (%)'),
+            ('overdrive','Maximize and unmaximize'),('size-time','Resize duration (%)'),('transit','Workspace change')])
+        self.entries(self.group(desk,'Top panel'),'motion',[
+            ('panel-rails','Light the edges on hover'),('aperture','Menu reflection'),('panel-time','Panel duration (%)'),('panel-sound','Menu sound')])
+        pointer=self.page('Pointer','input-mouse-symbolic')
+        self.entries(self.group(pointer,'Pointer Light'),'motion',[
+            ('trail','Pointer trail'),('drag','Reflection while dragging'),('drag-only','Show only while dragging'),
+            ('clicks','Click marks'),('intensity','Intensity (%)'),('trail-length','Trail length (px)'),
+            ('trail-width','Width (px)'),('trail-life','Trail lifetime (ms)'),('click-size','Click radius (px)'),('click-life','Click duration (ms)')])
+        self.entries(self.group(pointer,'Light colors'),'motion',[
+            ('trail-color','Trail'),('primary-color','Primary click'),('secondary-color','Secondary click'),('middle-color','Middle click')])
+        wall=self.page('Wallpaper','preferences-desktop-wallpaper-symbolic')
+        self.entries(self.group(wall,'Ignition','These controls light the three banks of glass when Ignition is your selected background.'),'glass',[
+            ('animated','Animated glass'),('rain','Droplets'),('brightness','Brightness (%)'),('speed','Speed (%)'),
+            ('fps','Frame rate (fps)'),('power-save','Save power on battery','Limit motion to 12 fps on battery and pause in Power Saver.')])
+        self.entries(self.group(wall,'Satin','These settings apply to the alternate Satin wallpaper.'),'satin',[
+            ('clock','Clock'),('glow','Glow (%)'),('dim','Dim (%)'),('speed','Speed (0–3)'),('battery-saver','Save power on battery'),
+            ('pause-covered','Pause behind windows'),('reduce-motion','Reduce motion')])
+        self.win.present()
+
+def test():
+    if os.environ.get('GSETTINGS_BACKEND')!='memory':
+        raise SystemExit('Self-test requires GSETTINGS_BACKEND=memory')
+    store=configure()
+    initial=state(store)
+    for name in PRESETS:
+        values=preset(store,name)
+        apply(store,values)
+        print(name,'OK')
+    before=state(store)
+    try:
+        apply(store,{'motion':{'timing':75,'drag-traces':40}})
+    except ValueError:
+        assert before==state(store)
+    else:
+        raise SystemExit('Accepted invalid value')
+    apply(store,initial,True)
+    assert initial==state(store)
+    print('Validated',sum(len(v) for v in initial.values()),'settings and four presets')
+
+if __name__=='__main__':
+    os.umask(0o077)
+    if os.getuid()==0:raise SystemExit('Run as your desktop user')
+    if sys.argv[1:]==['--desktop-entry']:print(launcher(),end='')
+    elif sys.argv[1:]==['--test']:test()
+    else:sys.exit(Studio().run(sys.argv))

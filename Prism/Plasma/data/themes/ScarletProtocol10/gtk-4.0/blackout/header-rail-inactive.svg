@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="10" viewBox="0 0 32 10">
+<title>Classic Slits | maximized rail | backdrop</title>
+<path d="M0 6.5H32" stroke="#97a1b7" stroke-opacity=".15"/>
+<path d="M0 7.5H32" stroke="#040509"/>
+<path d="M0 8.5H32" stroke="#4c5261" stroke-opacity="1"/>
+<path d="M0 9.5H32" stroke="#030408"/>
+<g transform="translate(32 9) rotate(180)">
+<path d="M14.5 0V8" stroke="#000106" stroke-opacity=".46"/>
+<path d="M17.5 0V8" stroke="#c1cad6" stroke-opacity=".16"/>
+<path data-classic-slit="true" data-pitch="32" d="M16 0V8" stroke="#020307" stroke-width="2" stroke-linecap="butt"/>
+<path d="M17.5 0V2" stroke="#9299a8" stroke-opacity="0.36"/>
+</g>
+</svg>

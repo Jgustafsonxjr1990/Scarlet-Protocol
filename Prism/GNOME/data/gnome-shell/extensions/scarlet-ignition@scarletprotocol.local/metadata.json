@@ -1,0 +1,14 @@
+{
+  "uuid": "scarlet-ignition@scarletprotocol.local",
+  "name": "Scarlet Protocol • Prism Lighting",
+  "description": "Light the three glass lamp banks, tune reflections and rain, and limit power use on battery.",
+  "version": 2,
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "shell-version": [
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.scarlet-ignition"
+}

@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPlugin": {
+    "Id": "org.scarletprotocol.ignition",
+    "Name": "Scarlet Protocol • Ignition",
+    "Description": "Scarlet light across black glass",
+    "Icon": "preferences-desktop-wallpaper",
+    "Version": "10.4.0",
+    "License": "GPL-2.0-or-later",
+    "Authors": [{"Name": "Scarlet Protocol"}]
+  }
+}

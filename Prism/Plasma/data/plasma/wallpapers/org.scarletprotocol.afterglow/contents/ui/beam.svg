@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 128" width="720" height="128">
+<defs>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#ef0025" stop-opacity="0"/><stop offset=".28" stop-color="#fd001d" stop-opacity=".08"/><stop offset=".42" stop-color="#ff0231" stop-opacity=".27"/><stop offset=".485" stop-color="#ff132d" stop-opacity=".67"/><stop offset=".5" stop-color="#ffc4ae"/><stop offset=".515" stop-color="#fc0220" stop-opacity=".65"/><stop offset=".58" stop-color="#fa0316" stop-opacity=".22"/><stop offset=".8" stop-color="#d20410" stop-opacity=".06"/><stop offset="1" stop-color="#ef000f" stop-opacity="0"/></linearGradient>
+<linearGradient id="coherent"><stop stop-color="#ffe0e0"/><stop offset=".15" stop-color="#ff927f"/><stop offset=".57" stop-color="#ff182a"/><stop offset=".94" stop-color="#ff041c" stop-opacity=".38"/><stop offset="1" stop-color="#ff0444" stop-opacity="0"/></linearGradient>
+<linearGradient id="flash"><stop stop-color="white"/><stop offset=".28" stop-color="#ffdbcd"/><stop offset=".78" stop-color="#ff293d" stop-opacity=".37"/><stop offset="1" stop-color="red" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="white"/><stop offset=".38" stop-color="white" stop-opacity=".68"/><stop offset=".76" stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="720" height="128" fill="url(#fade)"/></mask>
+</defs>
+<g mask="url(#m)">
+<path d="M0 59L720 0V128L0 69Z" fill="url(#mist)"/>
+<path d="M0 59L720 39V89L0 69Z" fill="url(#mist)"/>
+<path d="M0 62L720 54V74L0 66Z" fill="url(#mist)"/>
+<path d="M0 62.8L720 60V68L0 65.2Z" fill="url(#coherent)"/>
+</g>
+<path d="M0 63.1L720 62V66L0 64.9Z" fill="url(#flash)"/>
+</svg>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="">
+    <entry name="Duration" type="Int">
+      <label>Resize duration</label>
+      <default>365</default><min>0</min><max>1200</max>
+    </entry>
+    <entry name="Strength" type="Int">
+      <label>Reflection brightness</label>
+      <default>94</default><min>0</min><max>100</max>
+    </entry>
+  </group>
+</kcfg>

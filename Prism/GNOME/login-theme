@@ -1,0 +1,89 @@
+#!/usr/bin/python3 -I
+"""GDM-only artwork on Kali GNOME 51. No daemon restart or login-policy changes."""
+from pathlib import Path
+import sys,os,subprocess,hashlib,json,tempfile,shutil
+P=Path(__file__).resolve().parent
+B=Path('/usr/local/share/scarlet51/gdm')
+D=Path('/usr/share/gdm/dconf/99-scarlet51')
+C=Path('/etc/systemd/user/org.gnome.Shell@gdm.service.d/90-scarlet51.conf')
+G=Path('/usr/share/gnome-shell/gnome-shell-theme.gresource')
+M=B/'installed.json'
+def run(*args):
+ return subprocess.check_output(args)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def build():
+ if b'GNOME Shell 51.' not in run('/usr/bin/gnome-shell','--version'): raise SystemExit('Requires GNOME Shell 51')
+ files={B/'Ignition.png':(P/'data/backgrounds/Ignition.png').read_bytes(),B/'mark.svg':(P/'gdm/mark.svg').read_bytes()}
+ for variant in ('dark','light'):
+  name='gnome-shell-'+variant+'.css'
+  css=run('/usr/bin/gresource','extract',G,'/org/gnome/shell/theme/'+name)
+  assert b'#lockDialogGroup' in css and b'.login-dialog' in css
+  files[B/name]=css+b'\n'+(P/'gdm/ignition.css').read_bytes()
+ files[D]=(P/'gdm'/D.name).read_bytes()
+ files[C]=(P/'gdm'/C.name).read_bytes()
+ return files
+def hashes(files):
+ return {str(f):sha(data) for f,data in files.items()}
+def check():
+ state=json.loads(M.read_text())
+ allowed={str(B/n) for n in ['gnome-shell-dark.css','gnome-shell-light.css','Ignition.png','mark.svg']}|{str(C),str(D)}
+ if set(state)!=allowed: raise SystemExit('Unexpected manifest paths')
+ for f,h in state.items():
+  p=Path(f)
+  if p.is_symlink() or p.stat().st_uid!=0 or sha(p.read_bytes())!=h:raise SystemExit('Manual change, preserving '+str(f))
+ return state
+def write(p,b):
+ p.parent.mkdir(mode=0o755,parents=True,exist_ok=True)
+ with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as t:
+  t.write(b)
+ os.chmod(t.name,0o644)
+ os.replace(t.name,p)
+def compile_defaults():
+ run('/usr/share/gdm/generate-config')
+def main(action):
+ if action=='test':
+  files=build()
+  with tempfile.TemporaryDirectory() as h:
+   t=Path(h); (t/'config').mkdir()
+   (t/'config'/D.name).write_bytes(files[D])
+   run('/usr/bin/dconf','compile',t/'db',t/'config')
+   for p,b in files.items():
+    if p.parent==B:(t/p.name).write_bytes(b)
+   env=dict(os.environ,G_RESOURCE_OVERLAYS='/org/gnome/shell/theme='+h)
+   code="""const G=imports.gi.Gio;G.resources_register(G.Resource.load('/usr/share/gnome-shell/gnome-shell-theme.gresource'));for(const v of ['light','dark']){const f=G.File.new_for_uri('resource:///org/gnome/shell/theme/gnome-shell-'+v+'.css');if(!new TextDecoder().decode(f.load_contents(null)[1]).includes('Scarlet Protocol 10.8'))throw Error('overlay missing');}"""
+   subprocess.run(['/usr/bin/gjs','-c',code],env=env,check=True)
+  print('Login CSS overlay and isolated dconf database passed');return
+ if action=='verify':
+  if check()!=hashes(build()):raise SystemExit('Source or Shell changed. Review before refreshing.')
+  print('Verified GDM-only drop-in, dconf source, two sheets and both assets.');return
+ if os.getuid()!=0:raise SystemExit('Use sudo ./login-theme apply or undo')
+ os.umask(0o022)
+ if action=='undo':
+  saved=check()
+  C.unlink();D.unlink()
+  compile_defaults()
+  for f in saved:
+   if Path(f).parent==B:Path(f).unlink()
+  M.unlink()
+  for p in [B,B.parent,C.parent]:
+   try:p.rmdir()
+   except OSError:pass
+  print('GDM defaults restored for the next greeter.');return
+ if action!='apply':raise SystemExit('Use test, apply, verify, or undo')
+ if M.exists():return main('verify')
+ files=build()
+ if B.exists() or any(f.exists() or f.is_symlink() for f in files):raise SystemExit('Existing installation or local files, refusing replacement')
+ if not Path('/usr/share/gdm/generate-config').is_file():raise SystemExit('Missing Debian GDM helper')
+ written=[]
+ try:
+  for p,b in files.items():
+   write(p,b);written.append(p)
+  compile_defaults()
+  write(M,json.dumps(hashes(files),indent=2).encode());written.append(M)
+  main('verify')
+ except BaseException:
+  for f in reversed(written):f.unlink(missing_ok=True)
+  if D in written:compile_defaults()
+  if B.is_dir() and not any(B.iterdir()):B.rmdir()
+  raise
+if __name__=='__main__':main(sys.argv[1] if len(sys.argv)==2 else '')

@@ -1,0 +1,24 @@
+uniform vec2 uSize;
+
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+uniform vec2 uDirection;
+
+uniform float uTime, uPower;
+
+// fragment
+    vec4 src = cogl_color_out;
+    vec2 uv = cogl_tex_coord_in[0].xy;
+    vec2 size = uSize;
+    vec2 q = min(uv, 1. - uv) * size;
+    float d = min(q.x, q.y);
+    float axis = dot(uv - .5, uDirection) / max(1., dot(uDirection,uDirection)) + .5;
+    float width = max(1., dot(size, abs(uDirection)));
+    float phase = width * (axis - mix(-.12, 1.16, uTime));
+    float band = exp(-abs(phase) / 80.);
+    float edge = exp(-abs(d - 14.) / 18.);
+    float core = exp(-abs(phase + 9.) / 12.);
+    float light = band * (.072 + .43 * edge) + edge * .43 * (1. - axis);
+    vec3 glow = vec3(1.,.009,.15) * light + vec3(1.,.49,.51) * core * edge * .68;
+    src.rgb = min(vec3(src.a), src.rgb + src.a * glow * uPower * (1. - smoothstep(.52,1.,uTime)));
+    cogl_color_out = src;

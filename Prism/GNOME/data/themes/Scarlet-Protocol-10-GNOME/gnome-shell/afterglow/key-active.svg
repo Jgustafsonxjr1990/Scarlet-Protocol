@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- Scarlet Protocol Afterglow 10 / GNOME. Nine-slice artwork. -->
+<defs><linearGradient id="body" x2="0" y2="1"><stop offset="0" stop-color="#c41a4e"/><stop offset="0.27" stop-color="#ad0b40"/><stop offset="0.8" stop-color="#910834"/><stop offset="1" stop-color="#690624"/></linearGradient><linearGradient id="rim" x2="0" y2="1"><stop offset="0" stop-color="#ff718e"/><stop offset="0.5" stop-color="#ff1657"/><stop offset="1" stop-color="#b50340"/></linearGradient></defs>
+<rect width="48" height="48" rx="13" fill="#06070c"/>
+<rect x="1" y="1" width="46" height="45" rx="12" fill="url(#rim)"/>
+<rect x="2" y="2" width="44" height="43" rx="11" fill="url(#body)"/>
+<path d="M6.5 5.5Q9 2.5 14 2.5H34Q39 2.5 41.5 5.5" fill="none" stroke="white" opacity=".075"/>
+<path d="M10 45.5H38" stroke="#000" stroke-width="1" opacity=".22"/>
+</svg>

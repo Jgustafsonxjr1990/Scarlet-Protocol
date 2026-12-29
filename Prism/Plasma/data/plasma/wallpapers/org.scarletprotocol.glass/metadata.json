@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPlugin": {
+    "Id": "org.scarletprotocol.glass",
+    "Name": "Scarlet Protocol • Black Glass",
+    "Description": "Three scarlet lamps, brushed metal, water beads and moving reflections",
+    "Icon": "preferences-desktop-wallpaper",
+    "Version": "10.3.0",
+    "License": "GPL-2.0-or-later",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  }
+}

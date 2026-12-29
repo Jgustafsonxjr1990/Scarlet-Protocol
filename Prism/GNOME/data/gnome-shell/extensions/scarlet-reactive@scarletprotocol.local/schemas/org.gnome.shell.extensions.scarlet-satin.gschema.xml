@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.scarlet-satin" path="/org/gnome/shell/extensions/scarlet-satin/">
+    <key name="clock" type="b"><default>true</default></key>
+    <key name="speed" type="i"><default>3</default><range min="0" max="3"/></key>
+    <key name="glow" type="i"><default>30</default><range min="0" max="100"/></key>
+    <key name="dim" type="i"><default>0</default><range min="0" max="75"/></key>
+    <key name="battery-saver" type="b"><default>true</default></key>
+    <key name="pause-covered" type="b"><default>true</default></key>
+    <key name="reduce-motion" type="b"><default>false</default></key>
+  </schema>
+</schemalist>

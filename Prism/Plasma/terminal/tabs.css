@@ -1,0 +1,11 @@
+QTabBar { background: #0c0c10; color: #ff5673; }
+QTabBar::tab {
+    min-width: 2em; max-width: 25em; padding: 4px 8px; margin: 1px;
+    border: 1px solid #73112e; border-radius: 4px; color: #dc8193;
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #410a1a,stop:0.19 #1c0e15,stop:1 #101116);
+}
+QTabBar::tab:selected {
+    color: #ff8da1; border-color: #ff0051;
+    background: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #ef2353,stop:0.08 #700d2c,stop:0.35 #350818,stop:0.85 #180b12,stop:1 #690d29);
+}
+QTabBar::tab:hover { color: #fff5f7; border-color: #ff5673; background-color: #570d25; }

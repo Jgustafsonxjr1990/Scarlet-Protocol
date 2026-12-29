@@ -1,0 +1,16 @@
+/* Zero specificity preserves site-defined focus outlines, transitions and filters. */
+@media screen and (hover: hover) and (forced-colors: none) {
+  :where(
+    html:not(:has(:fullscreen))
+      :is(
+        button,
+        [role='button'],
+        input[type='button'],
+        input[type='submit'],
+        input[type='reset']
+      ):hover:not(:focus-visible, :disabled, [aria-disabled='true'])
+  ) {
+    outline: 1px solid #e4195199;
+    outline-offset: 1px;
+  }
+}

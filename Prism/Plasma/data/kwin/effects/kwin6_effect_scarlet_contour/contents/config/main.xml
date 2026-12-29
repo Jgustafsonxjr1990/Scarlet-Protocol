@@ -1,0 +1,23 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name="" />
+  <group name="">
+    <entry name="Duration" type="Int">
+      <label>Reflection time (ms)</label>
+      <default>450</default>
+      <min>120</min>
+      <max>1200</max>
+    </entry>
+    <entry name="Strength" type="Int">
+      <label>Light intensity (%)</label>
+      <default>88</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+    <entry name="Width" type="Int">
+      <label>Light spread (px)</label>
+      <default>24</default>
+      <min>3</min>
+      <max>72</max>
+    </entry>
+  </group>
+</kcfg>

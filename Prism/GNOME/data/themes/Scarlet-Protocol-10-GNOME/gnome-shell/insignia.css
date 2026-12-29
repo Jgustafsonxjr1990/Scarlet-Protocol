@@ -1,0 +1,65 @@
+/* The panel's own allocation provides the gaps, even over a maximized window. */
+#panel, #panel:overview {
+  margin: 8px 16px 6px;
+  padding: 0;
+  height: 36px;
+  border-image: url("ruby/rail-caps.svg") 16;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px rgba(251,0,58,.42);
+}
+#panel #panelActivities.panel-button, #panel:overview #panelActivities.panel-button {
+  min-width: 38px;
+  background-image: url("ruby/badge.svg");
+  background-size: 44px 24px;
+  background-repeat: no-repeat;
+}
+#panel #panelActivities.panel-button:hover, #panel #panelActivities.panel-button:focus,
+#panel #panelActivities.panel-button:checked, #panel #panelActivities.panel-button:active,
+#panel:overview #panelActivities.panel-button {
+  background-image: url("ruby/badge-lit.svg");
+  border-image: none;
+  box-shadow: none;
+}
+#panel #panelActivities.panel-button .workspace-dot,
+#panel #panelActivities.panel-button:checked .workspace-dot,
+#panel #panelActivities.panel-button:active .workspace-dot,
+#panel:overview #panelActivities.panel-button .workspace-dot,
+#panel:overview #panelActivities.panel-button:checked .workspace-dot {
+  box-shadow: none;
+  background-color: transparent;
+  border-color: transparent;
+}
+#dash .dash-item-container .show-apps .show-apps-icon,
+#dashtodockContainer #dash .dash-item-container .show-apps .show-apps-icon,
+#dash .show-apps .overview-icon StIcon {
+  color: transparent;
+  icon-shadow: none;
+  background-image: url("ruby/launch.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+#dash .show-apps:focus .overview-icon StIcon, #dash .show-apps:checked .overview-icon StIcon,
+#dash .show-apps:hover .overview-icon StIcon,
+#dashtodockContainer #dash .dash-item-container .show-apps:hover .show-apps-icon,
+#dashtodockContainer #dash .dash-item-container .show-apps:checked .show-apps-icon {
+  color: transparent;
+  background-image: url("ruby/launch-lit.svg");
+}
+.page-indicators .page-indicator .page-indicator-icon {
+  width: 18px;
+  height: 10px;
+  border-image: url("ruby/page.svg") 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+.page-indicators .page-indicator { padding: 6px 7px 3px; }
+#dash .app-grid-running-dot, #dash .app-well-app-running-dot, .app-grid-running-dot {
+  width: 16px;
+  height: 4px;
+  border-image: url("ruby/running.svg") 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+#panel #panelLeft { padding-left: 10px; }
+#panel #panelRight { padding-right: 11px; }

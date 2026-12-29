@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "kwin6_effect_scarlet_slipstream",
+    "Name": "Scarlet Protocol 10 — Slipstream",
+    "Description": "Slide covering windows aside on a traveling scarlet edge, then settle them behind the raised window",
+    "Icon": "preferences-system-windows-effect",
+    "Category": "Window Management",
+    "License": "GPL-2.0-or-later",
+    "Version": "10.3.0",
+    "EnabledByDefault": false,
+    "Authors": [{ "Name": "Scarlet Protocol" }]
+  },
+  "X-KDE-Ordering": 62,
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js",
+  "X-KDE-ConfigModule": "kcm_kwin4_genericscripted",
+  "X-KWin-Exclusive-Category": "slideback"
+}

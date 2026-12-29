@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Cyberpunk Scarlet Protocol Web Edges",
+  "version": "10.3.0",
+  "description": "A scarlet inner glow and button highlights on ordinary web pages. Honors forced colors and fullscreen.",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "edges.js"
+      ],
+      "css": [
+        "hover.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

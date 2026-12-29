@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="90" viewBox="0 0 348 90">
+  <title>SCARLET</title>
+  <g transform="translate(18.136 14.280000000000001) skewX(-10) scale(1.68 2.56)" fill-rule="evenodd" fill="#030305">
+    <path transform="translate(0 0)" d="M5 0H23V5H6V9H18L23 14V19L18 24H0V19H17V15H5L0 10V5Z"/>
+    <path transform="translate(28 0)" d="M5 0H23V5H6V19H23V24H5L0 19V5Z"/>
+    <path transform="translate(56 0)" d="M0 24L8 0H16L24 24H18L16 18H8L6 24ZM9.5 13H14.5L12 5Z"/>
+    <path transform="translate(84 0)" d="M0 0H18L23 5V11L19 15H16L24 24H16L9 15H6V24H0ZM6 5V10H16L17 9V6L16 5Z"/>
+    <path transform="translate(112 0)" d="M0 0H6V19H22V24H0Z"/>
+    <path transform="translate(140 0)" d="M0 0H22V5H6V9H19V14H6V19H22V24H0Z"/>
+    <path transform="translate(168 0)" d="M0 0H24V5H15V24H9V5H0Z"/>
+  </g>
+</svg>

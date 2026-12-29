@@ -1,0 +1,9 @@
+[Sound Theme]
+Name=Scarlet Protocol — Vault
+Comment=Quiet stereo glass, brushed metal and bass clicks
+Inherits=freedesktop
+Directories=stereo
+Example=theme-demo
+
+[stereo]
+OutputProfile=stereo

@@ -1,0 +1,652 @@
+/* Prism buttons use the same three active states as GTK window controls. */
+.message-header .message-close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.message-list .message .message-close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.notification-banner .message-close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.window-close {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.screenshot-ui-close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.app-folder-dialog .close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.message-notification-group .message-close-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.message-header .message-close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.message-list .message .message-close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.notification-banner .message-close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+#calendarArea .message-list .message-header .message-close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.window-close StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.screenshot-ui-close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.app-folder-dialog .close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.message-notification-group .message-close-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.message-header .message-close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-list .message .message-close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.window-close {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.screenshot-ui-close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.app-folder-dialog .close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-notification-group .message-close-button {
+  border-image: url("ruby/key-close-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-list .message .message-close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-list .message .message-close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.window-close:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.window-close:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.screenshot-ui-close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.screenshot-ui-close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.app-folder-dialog .close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.app-folder-dialog .close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-notification-group .message-close-button:hover {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-notification-group .message-close-button:focus {
+  border-image: url("ruby/key-close-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-list .message .message-close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.window-close:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.screenshot-ui-close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.app-folder-dialog .close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-notification-group .message-close-button:active {
+  border-image: url("ruby/key-close-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-expand-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.notification-banner .message-expand-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-expand-button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+.message-header .message-expand-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.notification-banner .message-expand-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+#calendarArea .message-list .message-header .message-expand-button StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.message-header .message-expand-button {
+  border-image: url("ruby/key-down-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-expand-button {
+  border-image: url("ruby/key-down-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-expand-button {
+  border-image: url("ruby/key-down-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-expand-button:hover {
+  border-image: url("ruby/key-down-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-expand-button:focus {
+  border-image: url("ruby/key-down-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-expand-button:hover {
+  border-image: url("ruby/key-down-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-expand-button:focus {
+  border-image: url("ruby/key-down-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-expand-button:hover {
+  border-image: url("ruby/key-down-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-expand-button:focus {
+  border-image: url("ruby/key-down-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-expand-button:active {
+  border-image: url("ruby/key-down-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.notification-banner .message-expand-button:active {
+  border-image: url("ruby/key-down-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .message-list .message-header .message-expand-button:active {
+  border-image: url("ruby/key-down-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:ltr {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:rtl {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:ltr StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+#calendarArea .calendar .calendar-change-month-forward:rtl StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+#calendarArea .calendar .calendar-change-month-back:ltr {
+  border-image: url("ruby/key-left-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:rtl {
+  border-image: url("ruby/key-left-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:ltr:hover {
+  border-image: url("ruby/key-left-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:ltr:focus {
+  border-image: url("ruby/key-left-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:rtl:hover {
+  border-image: url("ruby/key-left-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:rtl:focus {
+  border-image: url("ruby/key-left-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:ltr:active {
+  border-image: url("ruby/key-left-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:rtl:active {
+  border-image: url("ruby/key-left-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:ltr {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:rtl {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:ltr StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+#calendarArea .calendar .calendar-change-month-back:rtl StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+#calendarArea .calendar .calendar-change-month-forward:ltr {
+  border-image: url("ruby/key-right-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:rtl {
+  border-image: url("ruby/key-right-active.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:ltr:hover {
+  border-image: url("ruby/key-right-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:ltr:focus {
+  border-image: url("ruby/key-right-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:rtl:hover {
+  border-image: url("ruby/key-right-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:rtl:focus {
+  border-image: url("ruby/key-right-hover.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-forward:ltr:active {
+  border-image: url("ruby/key-right-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+#calendarArea .calendar .calendar-change-month-back:rtl:active {
+  border-image: url("ruby/key-right-pressed.svg") 0;
+  background-color: transparent;
+  color: transparent;
+}
+.message-header .message-close-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.message-list .message .message-close-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.notification-banner .message-close-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+#calendarArea .message-list .message-header .message-close-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.message-header .message-expand-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.notification-banner .message-expand-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+#calendarArea .message-list .message-header .message-expand-button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.page-navigation-arrow {
+  border-image: url("ruby/key-scroll-active.svg") 0;
+  color: #fff1f4;
+}
+.app-folder-dialog .page-navigation-arrow {
+  border-image: url("ruby/key-scroll-active.svg") 0;
+  color: #fff1f4;
+}
+.page-navigation-arrow:hover {
+  border-image: url("ruby/key-scroll-hover.svg") 0;
+  color: #fff1f4;
+}
+.page-navigation-arrow:focus {
+  border-image: url("ruby/key-scroll-hover.svg") 0;
+  color: #fff1f4;
+}
+.app-folder-dialog .page-navigation-arrow:hover {
+  border-image: url("ruby/key-scroll-hover.svg") 0;
+  color: #fff1f4;
+}
+.app-folder-dialog .page-navigation-arrow:focus {
+  border-image: url("ruby/key-scroll-hover.svg") 0;
+  color: #fff1f4;
+}
+.page-navigation-arrow:active {
+  border-image: url("ruby/key-scroll-pressed.svg") 0;
+  color: #fff1f4;
+}
+.app-folder-dialog .page-navigation-arrow:active {
+  border-image: url("ruby/key-scroll-pressed.svg") 0;
+  color: #fff1f4;
+}
+.page-navigation-arrow StIcon {
+  icon-size: 26px;
+  color: #fff2f5;
+}
+.app-folder-dialog .page-navigation-arrow StIcon {
+  icon-size: 26px;
+  color: #fff2f5;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:ltr StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:ltr StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:ltr StIcon {
+  background-image: url("ruby/key-right-active.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:ltr StIcon {
+  background-image: url("ruby/key-right-active.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:ltr:hover StIcon {
+  background-image: url("ruby/key-right-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:ltr:focus StIcon {
+  background-image: url("ruby/key-right-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:ltr:hover StIcon {
+  background-image: url("ruby/key-right-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:ltr:focus StIcon {
+  background-image: url("ruby/key-right-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:ltr:active StIcon {
+  background-image: url("ruby/key-right-pressed.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:ltr:active StIcon {
+  background-image: url("ruby/key-right-pressed.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:rtl StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:rtl StIcon {
+  color: transparent;
+  icon-shadow: none;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:rtl StIcon {
+  background-image: url("ruby/key-left-active.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:rtl StIcon {
+  background-image: url("ruby/key-left-active.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:rtl:hover StIcon {
+  background-image: url("ruby/key-left-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:rtl:focus StIcon {
+  background-image: url("ruby/key-left-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:rtl:hover StIcon {
+  background-image: url("ruby/key-left-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:rtl:focus StIcon {
+  background-image: url("ruby/key-left-hover.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-toggle-has-menu .quick-toggle-menu-button.icon-button:rtl:active StIcon {
+  background-image: url("ruby/key-left-pressed.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+.quick-settings .quick-slider .icon-button.flat:last-child:rtl:active StIcon {
+  background-image: url("ruby/key-left-pressed.svg");
+  background-size: contain;
+  icon-size: 24px;
+}
+#calendarArea .message-header .message-close-button:focus {
+  box-shadow: inset 0 0 0 1px #fff3f7;
+}
+#calendarArea .message-header .message-expand-button:focus {
+  box-shadow: inset 0 0 0 1px #fff3f7;
+}
+.page-navigation-arrow:focus {
+  box-shadow: inset 0 0 0 1px #fff3f7;
+}
+/* Titanium navigation */
+.page-navigation-arrow StIcon, .app-folder-dialog .page-navigation-arrow StIcon,
+.popup-menu-arrow, .popup-sub-menu-item .popup-menu-arrow, .quick-settings .popup-menu-arrow,
+.calendar-month-header .calendar-change-month-back, .calendar-month-header .calendar-change-month-forward {
+  color: #c4e6fc;
+  icon-shadow: 0 1px 2px #030916;
+}

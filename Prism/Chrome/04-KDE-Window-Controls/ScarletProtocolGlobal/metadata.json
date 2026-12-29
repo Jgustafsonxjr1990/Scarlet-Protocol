@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "KWin/Aurorae",
+  "KPlugin": {
+    "Id": "ScarletProtocolGlobal",
+    "Name": "Scarlet Protocol — Blackout",
+    "Description": "Near-black titlebar, scarlet border and illuminated hover controls",
+    "Version": "5.0.0",
+    "License": "CC0-1.0",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ]
+  }
+}

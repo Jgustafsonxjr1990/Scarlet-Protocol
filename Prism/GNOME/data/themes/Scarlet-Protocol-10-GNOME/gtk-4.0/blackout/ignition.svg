@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="152" viewBox="0 0 210 152">
+<title>Prism | Ignition • three light guides</title>
+<defs>
+<linearGradient id="bezel" x2=".8" y2=".29">
+  <stop offset="0" stop-color="#866073"/>
+  <stop offset="0.2" stop-color="#331326"/>
+  <stop offset="0.23" stop-color="#0d090e"/>
+  <stop offset="0.61" stop-color="#351222"/>
+  <stop offset="0.67" stop-color="#e24865"/>
+  <stop offset="0.92" stop-color="#250d16"/>
+  <stop offset="1" stop-color="#650f25"/>
+</linearGradient>
+<linearGradient id="casing" x2="1" y2=".15">
+  <stop offset="0" stop-color="#423346" stop-opacity="0"/>
+  <stop offset="0.27" stop-color="#382a38" stop-opacity="0.7"/>
+  <stop offset="0.4" stop-color="#06040c"/>
+  <stop offset="0.63" stop-color="#120c17"/>
+  <stop offset="1" stop-color="#64152a" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="laser" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#56081e"/>
+  <stop offset="0.19" stop-color="#bd0b3a"/>
+  <stop offset="0.48" stop-color="#fa153f"/>
+  <stop offset="0.78" stop-color="#93062e"/>
+  <stop offset="1" stop-color="#480921"/>
+</linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ff3562" stop-opacity="0.02"/>
+  <stop offset="0.28" stop-color="#ff4d76" stop-opacity="0.65"/>
+  <stop offset="0.43" stop-color="#fff7fa" stop-opacity="0.95"/>
+  <stop offset="0.67" stop-color="#ff7291" stop-opacity="0.71"/>
+  <stop offset="0.84" stop-color="#ff093b" stop-opacity="0.53"/>
+  <stop offset="1" stop-color="#f90132" stop-opacity="0.02"/>
+</linearGradient>
+<linearGradient id="trace" x2="1" y2="0">
+  <stop offset="0" stop-color="#521931" stop-opacity="0"/>
+  <stop offset="0.28" stop-color="#b43b54" stop-opacity="0.7"/>
+  <stop offset="0.5" stop-color="#ff95a4" stop-opacity="0.97"/>
+  <stop offset="0.73" stop-color="#d21543" stop-opacity="0.7"/>
+  <stop offset="1" stop-color="#ff3a55" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="aura">
+  <stop stop-color="#f50a43" stop-opacity=".56"/>
+  <stop offset=".76" stop-color="#cf002f" stop-opacity=".18"/>
+  <stop offset="1" stop-color="#b70028" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g opacity=".64">
+<ellipse cx="132" cy="85" rx="95" ry="77" fill="url(#aura)"/>
+<path d="M0 131H53L68 117H84L133 32H204V43L149 139H74L65 147H0Z" fill="url(#casing)"/>
+<g fill="none" stroke="url(#trace)">
+  <path d="M0 122H28L37 113H68L84 97 117 38 134 21H221M0 126H35L44 117H72L86 103 122 40 136 26H197M0 132H66L76 122"/>
+  <path d="M76 144H149L161 132 194 74 212 56M32 149H157L171 135 201 83 210 74"/>
+  <path d="M59 101H66L72 95 105 37 120 22H129M89 56L106 25 118 13H156L162 7H188" stroke-width=".7"/>
+</g>
+<g fill="#f65472"><circle cx="59" cy="101" r="1.3"/><circle cx="89" cy="56" r="1.2"/><circle cx="157" cy="149" r="1.2"/><circle cx="28" cy="122" r="1.2"/></g>
+<path d="M68 138H151L157 132 209 41 204 31H133L124 40Z" fill="#08060f" stroke="url(#bezel)" stroke-width="2"/>
+<g transform="translate(78 130) skewX(-30)">
+  <rect x="0" y="-93" width="22" height="95" rx="4" fill="#050308" stroke="url(#bezel)" stroke-width="1.5"/>
+  <rect x="3" y="-90" width="16" height="88" rx="2" fill="url(#laser)"/>
+  <path d="M5 -88V-3M17 -88V-3" stroke="url(#core)" stroke-width="2"/>
+  <path d="M3 -87L15 -90 10 -3H4Z" fill="#fff8ff" opacity=".085"/>
+  <path d="M4 -88h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -88h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.26"/>
+  <path d="M4 -83h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -83h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.32"/>
+  <path d="M4 -78h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -78h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.37"/>
+  <path d="M4 -73h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -73h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.43"/>
+  <path d="M4 -68h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -68h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.48"/>
+  <path d="M4 -63h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -63h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.54"/>
+  <path d="M4 -58h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -58h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.59"/>
+  <path d="M4 -53h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -53h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.65"/>
+  <path d="M4 -48h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -48h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.70"/>
+  <path d="M4 -43h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -43h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.65"/>
+  <path d="M4 -38h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -38h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.59"/>
+  <path d="M4 -33h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -33h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.54"/>
+  <path d="M4 -28h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -28h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.48"/>
+  <path d="M4 -23h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -23h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.43"/>
+  <path d="M4 -18h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -18h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.37"/>
+  <path d="M4 -13h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -13h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.32"/>
+  <path d="M4 -8h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -8h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.26"/>
+  <rect x="4" y="-89" width="14" height="87" rx="1.5" fill="none" stroke="url(#core)" stroke-width="1.6"/>
+  <path d="M2 -90L11 -94H18L8 -89Z" fill="#ffd9e9" opacity=".5"/>
+</g>
+<g transform="translate(103 130) skewX(-30)">
+  <rect x="0" y="-93" width="22" height="95" rx="4" fill="#050308" stroke="url(#bezel)" stroke-width="1.5"/>
+  <rect x="3" y="-90" width="16" height="88" rx="2" fill="url(#laser)"/>
+  <path d="M5 -88V-3M17 -88V-3" stroke="url(#core)" stroke-width="2"/>
+  <path d="M3 -87L15 -90 10 -3H4Z" fill="#fff8ff" opacity=".085"/>
+  <path d="M4 -88h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -88h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.26"/>
+  <path d="M4 -83h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -83h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.32"/>
+  <path d="M4 -78h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -78h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.37"/>
+  <path d="M4 -73h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -73h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.43"/>
+  <path d="M4 -68h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -68h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.48"/>
+  <path d="M4 -63h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -63h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.54"/>
+  <path d="M4 -58h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -58h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.59"/>
+  <path d="M4 -53h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -53h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.65"/>
+  <path d="M4 -48h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -48h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.70"/>
+  <path d="M4 -43h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -43h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.65"/>
+  <path d="M4 -38h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -38h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.59"/>
+  <path d="M4 -33h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -33h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.54"/>
+  <path d="M4 -28h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -28h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.48"/>
+  <path d="M4 -23h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -23h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.43"/>
+  <path d="M4 -18h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -18h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.37"/>
+  <path d="M4 -13h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -13h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.32"/>
+  <path d="M4 -8h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -8h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.26"/>
+  <rect x="4" y="-89" width="14" height="87" rx="1.5" fill="none" stroke="url(#core)" stroke-width="1.6"/>
+  <path d="M2 -90L11 -94H18L8 -89Z" fill="#ffd9e9" opacity=".5"/>
+</g>
+<g transform="translate(128 130) skewX(-30)">
+  <rect x="0" y="-93" width="22" height="95" rx="4" fill="#050308" stroke="url(#bezel)" stroke-width="1.5"/>
+  <rect x="3" y="-90" width="16" height="88" rx="2" fill="url(#laser)"/>
+  <path d="M5 -88V-3M17 -88V-3" stroke="url(#core)" stroke-width="2"/>
+  <path d="M3 -87L15 -90 10 -3H4Z" fill="#fff8ff" opacity=".085"/>
+  <path d="M4 -88h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -88h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.26"/>
+  <path d="M4 -83h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -83h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.32"/>
+  <path d="M4 -78h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -78h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.37"/>
+  <path d="M4 -73h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -73h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.43"/>
+  <path d="M4 -68h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -68h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.48"/>
+  <path d="M4 -63h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -63h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.54"/>
+  <path d="M4 -58h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -58h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.59"/>
+  <path d="M4 -53h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -53h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.65"/>
+  <path d="M4 -48h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -48h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.70"/>
+  <path d="M4 -43h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -43h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.65"/>
+  <path d="M4 -38h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -38h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.59"/>
+  <path d="M4 -33h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -33h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.54"/>
+  <path d="M4 -28h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -28h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.48"/>
+  <path d="M4 -23h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -23h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.43"/>
+  <path d="M4 -18h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -18h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.37"/>
+  <path d="M4 -13h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -13h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.32"/>
+  <path d="M4 -8h14l-1.5 2.75h-11Z" fill="#52031b" opacity=".68"/>
+  <path d="M5 -8h13l-3 1.4H6Z" fill="#ffe0e8" opacity="0.26"/>
+  <rect x="4" y="-89" width="14" height="87" rx="1.5" fill="none" stroke="url(#core)" stroke-width="1.6"/>
+  <path d="M2 -90L11 -94H18L8 -89Z" fill="#ffd9e9" opacity=".5"/>
+</g>
+<path d="M40 137H60L63 134H72M158 143L166 135 187 99M77 103L99 65" stroke="url(#trace)" fill="none"/>
+</g>
+</svg>

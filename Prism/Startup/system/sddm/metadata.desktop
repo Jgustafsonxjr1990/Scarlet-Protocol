@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Scarlet Protocol • Ignition
+Description=Three prismatic scarlet light bars in wet black glass
+Author=Scarlet Protocol
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=10.4.0
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=scarlet-afterglow
+Theme-API=2.0
+QtVersion=6

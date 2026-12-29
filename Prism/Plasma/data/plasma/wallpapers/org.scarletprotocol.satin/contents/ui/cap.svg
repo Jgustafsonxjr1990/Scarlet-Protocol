@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200">
+<defs><linearGradient id="steel" x1="0" y1=".03" x2=".94" y2="1">
+ <stop offset=".03" stop-color="#101116"/><stop offset=".12" stop-color="#1a1a1f"/><stop offset=".33" stop-color="#07080a"/>
+</linearGradient></defs><rect width="1600" height="1200" fill="url(#steel)"/>
+</svg>

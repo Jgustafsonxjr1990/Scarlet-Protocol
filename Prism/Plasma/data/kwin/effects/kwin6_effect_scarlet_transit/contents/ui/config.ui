@@ -1,0 +1,76 @@
+<ui version="4.0">
+  <class>ScarletTransit</class>
+  <widget class="QWidget" name="ScarletTransit">
+    <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+        <widget class="QLabel" name="label_Duration">
+          <property name="text">
+            <string>Switch time (ms)</string>
+          </property>
+          <property name="buddy">
+            <cstring>kcfg_Duration</cstring>
+          </property>
+        </widget>
+      </item>
+      <item row="0" column="1">
+        <widget class="QSpinBox" name="kcfg_Duration">
+          <property name="minimum">
+            <number>80</number>
+          </property>
+          <property name="maximum">
+            <number>860</number>
+          </property>
+          <property name="value">
+            <number>300</number>
+          </property>
+        </widget>
+      </item>
+      <item row="1" column="0">
+        <widget class="QLabel" name="label_Strength">
+          <property name="text">
+            <string>Reflection intensity (%)</string>
+          </property>
+          <property name="buddy">
+            <cstring>kcfg_Strength</cstring>
+          </property>
+        </widget>
+      </item>
+      <item row="1" column="1">
+        <widget class="QSpinBox" name="kcfg_Strength">
+          <property name="minimum">
+            <number>0</number>
+          </property>
+          <property name="maximum">
+            <number>100</number>
+          </property>
+          <property name="value">
+            <number>73</number>
+          </property>
+        </widget>
+      </item>
+      <item row="2" column="0">
+        <widget class="QLabel" name="label_Travel">
+          <property name="text">
+            <string>Window travel (px)</string>
+          </property>
+          <property name="buddy">
+            <cstring>kcfg_Travel</cstring>
+          </property>
+        </widget>
+      </item>
+      <item row="2" column="1">
+        <widget class="QSpinBox" name="kcfg_Travel">
+          <property name="minimum">
+            <number>0</number>
+          </property>
+          <property name="maximum">
+            <number>220</number>
+          </property>
+          <property name="value">
+            <number>64</number>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+</ui>

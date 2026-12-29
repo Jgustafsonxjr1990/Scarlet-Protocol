@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="287" height="28" viewBox="0 0 287 28">
+  <title>PROTOCOL</title>
+  <defs>
+    <linearGradient id="alloy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8d9a"/><stop offset=".18" stop-color="#ff2852"/>
+      <stop offset=".58" stop-color="#ff4363"/><stop offset=".59" stop-color="#ff1644"/>
+      <stop offset=".92" stop-color="#d90737"/><stop offset="1" stop-color="#ff5880"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(11.116 2.0) skewX(-10) scale(1 1)" fill-rule="evenodd" fill="url(#alloy)">
+    <path transform="translate(0 0)" d="M0 0H18L23 5V11L18 16H6V24H0ZM6 5V11H16L17 10V6L16 5Z"/>
+    <path transform="translate(35 0)" d="M0 0H18L23 5V11L19 15H16L24 24H16L9 15H6V24H0ZM6 5V10H16L17 9V6L16 5Z"/>
+    <path transform="translate(70 0)" d="M5 0H18L23 5V19L18 24H5L0 19V5ZM6 5V19H17V5Z"/>
+    <path transform="translate(105 0)" d="M0 0H24V5H15V24H9V5H0Z"/>
+    <path transform="translate(140 0)" d="M5 0H18L23 5V19L18 24H5L0 19V5ZM6 5V19H17V5Z"/>
+    <path transform="translate(175 0)" d="M5 0H23V5H6V19H23V24H5L0 19V5Z"/>
+    <path transform="translate(210 0)" d="M5 0H18L23 5V19L18 24H5L0 19V5ZM6 5V19H17V5Z"/>
+    <path transform="translate(245 0)" d="M0 0H6V19H22V24H0Z"/>
+  </g>
+</svg>

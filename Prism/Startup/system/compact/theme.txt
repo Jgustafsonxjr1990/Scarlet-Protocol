@@ -1,0 +1,55 @@
+# Scarlet Protocol 10.8 • Prism
+title-text: ""
+desktop-image: "afterglow.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#101116"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ boot_menu {
+    left = 7%
+    top = 33%
+    width = 47%
+    height = 39%
+    item_font = "Afterglow Regular 14"
+    selected_item_font = "Afterglow Regular 14"
+    item_color = "#f2e4ed"
+    selected_item_color = "#ffffff"
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 4
+    item_height = 38
+    item_padding = 4
+    item_spacing = 5
+    selected_item_pixmap_style = "select_*.png"
+}
+
++ label {
+    id = "__timeout__"
+    text = "Automatic boot in %d s"
+    left = 7%
+    width = 55%
+    top = 76%
+    align = "left"
+    font = "AfterglowSmall Regular 15"
+    color = "#ff90a8"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 7%
+    top = 81%
+    width = 45%
+    height = 14
+    show_text = false
+    text = ""
+    fg_color = "#ff0051"
+    bg_color = "#25131f"
+    border_color = "#21131f"
+    bar_style = "track_*.png"
+    highlight_style = "charge_*.png"
+    highlight_overlay = false
+}

@@ -1,0 +1,12 @@
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+ <kcfgfile name=""/>
+ <group name="General">
+    <entry name="Speed" type="Int"><default>2</default><min>0</min><max>3</max></entry>
+    <entry name="Readout" type="Int"><default>1</default><min>0</min><max>2</max></entry>
+    <entry name="Rails" type="Bool"><default>true</default></entry>
+    <entry name="Dial" type="Bool"><default>true</default></entry>
+    <entry name="Beam" type="Bool"><default>true</default></entry>
+    <entry name="BatterySaver" type="Bool"><default>true</default></entry>
+    <entry name="PauseCovered" type="Bool"><default>false</default></entry>
+ </group>
+</kcfg>

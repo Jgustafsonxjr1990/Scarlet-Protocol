@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "ScarletAfterglow",
+    "Name": "Scarlet Protocol • Afterglow",
+    "Description": "Three scarlet lamps, wet glass and black titanium",
+    "Authors": [
+      {
+        "Name": "Scarlet Protocol"
+      }
+    ],
+    "Version": "10.2.0"
+  }
+}

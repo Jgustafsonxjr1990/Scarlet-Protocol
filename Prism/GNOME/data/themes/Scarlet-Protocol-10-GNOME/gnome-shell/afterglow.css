@@ -1,0 +1,86 @@
+/* Classic Slits · keep the entire top edge sensitive to pointer input. */
+#panel, #panel:overview {
+  background-color: #0b080e;
+  box-shadow: 0 1px 9px 0 rgba(255,0,81,0.34);
+}
+#panel .panel-button .system-status-icon, #panel .panel-button StIcon { color: #fff1f5; }
+#panel .panel-button .panel-status-indicators-box { color: #ff5673; }
+#panel .panel-button.clock-display .clock,
+#panel:overview .panel-button.clock-display .clock {
+  color: #ff5673;
+  font-weight: bold;
+  font-size: 1em;
+}
+#panel .panel-button.screen-sharing-indicator StIcon { color: #171214; }
+#panel .panel-button.screen-recording-indicator StIcon { color: white; }
+#panel .panel-button:checked .panel-status-indicators-box,
+#panel .panel-button:focus .panel-status-indicators-box { color: #fff8fa; }
+#panel .panel-button#panelActivities .workspace-dot { box-shadow: 0 0 4px rgba(255,0,81,.68); }
+#panel .panel-button#panelActivities:checked .workspace-dot { background-color: #fff8fa; }
+
+/* Keep keyboard focus and button actions distinct from the surrounding rail. */
+.quick-settings .quick-toggle.button:checked .quick-toggle-icon,
+.quick-settings .quick-toggle-has-menu:checked .quick-toggle.button,
+.quick-settings .quick-toggle-has-menu:checked .quick-toggle-menu-button { color: #fff8fa; }
+.quick-settings .quick-settings-system-item .icon-button { color: #fff1f5; }
+.quick-settings .quick-toggle-subtitle, .quick-toggle-menu .device-subtitle { color: #e5b2c0; }
+.quick-settings .quick-toggle.button:checked .quick-toggle-subtitle { color: #fff1f5; }
+.quick-settings .quick-slider .slider-bin { border-color: #53172e; }
+.quick-toggle-menu .header .title { color: #ff7392; }
+.popup-menu .popup-menu-item:insensitive { color: #b08796; }
+.popup-menu .popup-menu-item:focus { box-shadow: inset 0 0 0 2px #ff8097; }
+.popup-menu .popup-menu-item:active { color: #fff8fa; }
+.popup-menu .popup-menu-item:checked { background-color: #580e2a; color: #fff8fa; }
+.popup-menu-content, .candidate-popup-content { padding: 14px; }
+.popup-menu-content, .candidate-popup-content, .modal-dialog, .switcher-list,
+.osd-window, .notification-banner, .app-folder-dialog {
+  box-shadow: 0 3px 12px rgba(0,0,0,0.62);
+}
+#dash .dash-background, #dashtodockContainer #dash .dash-background {
+  box-shadow: 0 0 12px 0 rgba(255,0,81,.3);
+}
+#dashtodockContainer #dash .dash-item-container .overview-tile.focused .overview-icon,
+#dashtodockContainer #dash .dash-item-container .app-well-app.focused .overview-icon,
+#dash .dash-item-container .show-apps:checked .overview-icon {
+  border-image: url("ruby/halo.svg") 0;
+  color: white;
+}
+#dashtodockContainer #dash .dash-item-container .overview-tile:hover .overview-icon,
+#dashtodockContainer #dash .dash-item-container .app-well-app:hover .overview-icon,
+#dash .dash-item-container .overview-tile:hover .overview-icon,
+#dash .dash-item-container .show-apps:hover .overview-icon {
+  border-image: url("ruby/square-hover.svg") 0;
+}
+#dash .dash-item-container .show-apps .overview-icon { color: #ff5673; }
+#dash .dash-separator { background-color: #751432; }
+#overviewGroup { background-color: #0a0a0f; }
+.overview-tile:hover, .overview-tile:focus, .grid-search-result:focus,
+.list-search-result:focus, .app-folder:focus {
+  box-shadow: inset 0 0 0 1px #ff3962;
+  background-color: #2d1420;
+  color: #fff8fa;
+}
+.search-section-content { border-color: #9f0c3c; background-color: #101116; }
+.search-entry:focus { color: #ff5673; background-color: #0a0a0f; }
+.search-entry .search-entry-icon { color: #ff5673; }
+.message .message-title, .notification-banner .message-title { color: #ff7392; }
+.message .message-body, .notification-banner .message-body { color: #fff8fa; }
+.calendar .calendar-day.calendar-today,
+.calendar .calendar-day.calendar-today:selected { color: #fff8fa; }
+.calendar .calendar-day:focus { box-shadow: inset 0 0 0 1px #ff5673; }
+.workspace-switcher .ws-switcher-active, .workspace-thumbnail-indicator { border-color: #ff0051; }
+.tile-preview { background-color: rgba(159,12,60,0.32); border: 1px solid #ff3962; }
+.switcher-list .item-box:selected, .switcher-list .item-box:focus { color: white; }
+.osd-window .osd-window-icon, .osd-window .osd-window-label { color: #fff8fa; }
+.screenshot-ui-panel { background-color: #101116; border: 1px solid #e41951; }
+.screenshot-ui-type-button:checked { color: #fff8fa; background-color: #9f0c3c; }
+
+#panel .panel-button:checked .power-status StLabel,
+#panel .panel-button:active .power-status StLabel,
+#panel .panel-button:focus .power-status StLabel,
+#panel .panel-button:checked .clock,
+#panel .panel-button:checked StLabel { color: #fff8fa; }
+#panel .panel-button:checked .panel-status-indicators-box .power-status,
+#panel .panel-button:active .panel-status-indicators-box .power-status { color: #fff8fa; }
+.quick-settings .quick-settings-system-item .power-item:hover { background-color: #301321; border-color: #ff3962; }
+.quick-settings .quick-settings-system-item .power-item:hover .quick-toggle-title { color: #fff8fa; }

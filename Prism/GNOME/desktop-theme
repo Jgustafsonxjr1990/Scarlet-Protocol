@@ -1,0 +1,212 @@
+#!/usr/bin/python3
+"""Scarlet Protocol • local GNOME 51 installation. Keep this project in place."""
+import configparser,datetime,hashlib,json,os,re,shutil,subprocess,sys,tempfile
+from pathlib import Path
+from gi.repository import Gio, GLib
+from xml.sax.saxutils import escape
+os.umask(0o077)
+os.environ['PATH']='/usr/bin:/bin'
+P=Path(__file__).resolve().parent
+DATA=P/'data'
+HOME=Path.home()
+XDG=Path(GLib.get_user_data_dir())
+CONFIG=Path(GLib.get_user_config_dir())
+STATE=Path(GLib.get_user_state_dir())/'scarlet51'
+ACTIVE=STATE/'active.json'
+THEME='Scarlet-Protocol-10-GNOME'
+ICONS='ScarletProtocol10GNOME'
+EXT='gnome-shell/extensions/'
+OLD=[f'scarlet-{i}@scarletprotocol.local' for i in ('onyx-motion','onyx-reactive','vault-feedback')]
+NEW=['scarlet-motion@scarletprotocol.local','scarlet-reactive@scarletprotocol.local']
+GLASS='scarlet-ignition@scarletprotocol.local'
+UT='user-theme@gnome-shell-extensions.gcampax.github.com'
+CSS=CONFIG/'gtk-4.0/gtk.css'
+BG=XDG/'backgrounds/ScarletProtocol10GNOME'
+BGXML=XDG/'gnome-background-properties/scarlet51.xml'
+SH='org.gnome.shell'
+def select(schema):
+    name,_,path=schema.partition(':')
+    return Gio.Settings.new_with_path(name,path) if path else Gio.Settings.new(name)
+def write_file(p,content,mode=0o600):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:f.write(content)
+    os.chmod(f.name,mode)
+    os.replace(f.name,p)
+def persist(a):
+    write_file(ACTIVE,json.dumps(a,indent=2).encode())
+def save(a,s,k,value):
+    obj=select(s)
+    current=obj.get_value(k)
+    target=GLib.Variant(current.get_type_string(),value)
+    if current.equal(target):return
+    if not obj.is_writable(k):raise RuntimeError('Key locked: '+s+' '+k)
+    original=obj.get_user_value(k)
+    a['settings'].append([s,k,original.unpack() if original is not None else None,value])
+    persist(a)
+    if not obj.set_value(k,target):raise RuntimeError('Rejected '+k)
+    Gio.Settings.sync()
+def link(a,source,dest,upgrade=False):
+    if not source.exists():raise RuntimeError('No source '+str(source))
+    if dest.is_symlink() and dest.resolve()==source.resolve():return
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    old=None
+    if dest.exists() or dest.is_symlink():
+        if not upgrade or dest.is_symlink() or not dest.is_dir():raise RuntimeError('Preserving existing '+str(dest))
+        meta=json.loads((dest/'metadata.json').read_text())
+        if meta['uuid']!=dest.name or meta['version']!=1:raise RuntimeError('Unknown prior extension '+str(dest))
+        old=str(Path(a['dir'])/dest.name)
+    a['links'].append([str(source),str(dest),old])
+    persist(a)
+    if old:dest.rename(old)
+    dest.symlink_to(source,target_is_directory=source.is_dir())
+def local_file(a,p,content):
+    if p.is_symlink():raise RuntimeError('Preserving linked file '+str(p))
+    old=None
+    if p.exists():
+        old=str(Path(a['dir'])/p.name)
+        shutil.copy2(p,old)
+    a['files'].append([str(p),old,hashlib.sha256(content).hexdigest()])
+    persist(a)
+    write_file(p,content,p.stat().st_mode&0o777 if old else 0o600)
+def terminal(a):
+    schema='org.gnome.Terminal.ProfilesList'
+    if not Gio.SettingsSchemaSource.get_default().lookup(schema,True):return
+    obj=select(schema)
+    uuid=obj.get_string('default')
+    if uuid not in obj.get_strv('list') or not re.fullmatch('[0-9a-f-]{36}',uuid):return
+    key='org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:'+uuid+'/'
+    c=configparser.ConfigParser()
+    c.read(P/'ScarletProtocol10.colorscheme')
+    def color(name):return '#%02x%02x%02x'%tuple(map(int,c[name]['Color'].split(',')))
+    palette=[color('Color'+str(i)+suffix) for suffix in ('','Intense') for i in range(8)]
+    for k,v in {'background-color':color('Background'),'foreground-color':color('Foreground'),
+        'palette':palette,'bold-color':color('ForegroundIntense'),'bold-color-same-as-fg':False,
+        'cursor-foreground-color':'#101116','cursor-background-color':'#ff5673','cursor-colors-set':True,
+        'highlight-background-color':'#9f0c3c','highlight-foreground-color':'#fff8fa',
+        'highlight-colors-set':True,'use-theme-colors':False}.items():save(a,key,k,v)
+LENS=XDG/'backgrounds/Scarlet-Ignition.xml'
+def lens(a):
+    frames=[escape(str(BG/'lens'/f'lens-{i:02d}.jpg')) for i in range(24)]
+    if LENS.exists():raise RuntimeError('Existing animation catalog')
+    lines=['<background><starttime><year>2026</year><month>1</month><day>1</day><hour>0</hour><minute>0</minute><second>0</second></starttime>']
+    for i,f in enumerate(frames):
+        lines.append('<static><duration>0.15</duration><file>'+f+'</file></static>')
+        lines.append('<transition type="overlay"><duration>0.85</duration><from>'+f+'</from><to>'+frames[(i+1)%24]+'</to></transition>')
+    local_file(a,LENS,('\n'.join(lines+['</background>'])).encode())
+STUDIO=XDG/'applications/io.github.ScarletProtocol.Prism.desktop'
+def entry():
+    return subprocess.check_output([P/'prism-studio','--desktop-entry'])
+def apply():
+    if ACTIVE.exists():return verify()
+    if 'GNOME' not in os.environ.get('XDG_CURRENT_DESKTOP','').upper():raise RuntimeError('Run inside GNOME')
+    if 'GNOME Shell 51.' not in subprocess.check_output(['gnome-shell','--version'],text=True):raise RuntimeError('GNOME 51 required')
+    if STUDIO.exists() or STUDIO.is_symlink():raise RuntimeError("Preserving "+str(STUDIO))
+    for i in NEW+[GLASS]:
+        base=DATA/EXT/i
+        if json.loads((base/'metadata.json').read_text())['uuid']!=i:raise RuntimeError(i)
+        for f in ['schemas/gschemas.compiled','extension.js','prefs.js']:
+            if not (base/f).is_file():raise RuntimeError(f)
+    for f in ['themes/'+THEME+'/gnome-shell/gnome-shell.css','themes/'+THEME+'/gtk-4.0/libadwaita.css','icons/'+ICONS+'/index.theme','backgrounds/Satin.png','backgrounds/Ignition.png']:
+        if not (DATA/f).is_file():raise RuntimeError(f)
+    if not Gio.SettingsSchemaSource.get_default().lookup('org.gnome.shell.extensions.user-theme',True):raise RuntimeError('User Themes is required')
+    base=STATE/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    base.mkdir(parents=True)
+    a={'dir':str(base),'project':str(P),'settings':[],'links':[],'files':[]}
+    persist(a)
+    try:
+        for d in ('themes/'+THEME,'icons/'+ICONS):
+            link(a,DATA/d,XDG/d)
+        for d in ('sounds/scarlet-vault',):
+            if not (XDG/d).exists():link(a,DATA/d,XDG/d)
+        link(a,DATA/'backgrounds',BG)
+        lens(a)
+        local_file(a,STUDIO,entry())
+        for i in NEW:link(a,DATA/EXT/i,XDG/EXT/i,True)
+        link(a,DATA/EXT/GLASS,XDG/EXT/GLASS)
+        if BGXML.exists():raise RuntimeError('Existing wallpaper catalog')
+        xml=['<?xml version="1.0" encoding="UTF-8"?>','<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">','<wallpapers>']
+        for f in sorted((DATA/'backgrounds').glob('*.png')):
+            xml.append('<wallpaper deleted="false"><name>Scarlet Protocol • '+escape(f.stem)+'</name><filename>'+escape(str(BG/f.name))+'</filename><options>zoom</options><shade_type>solid</shade_type><pcolor>#101116</pcolor><scolor>#0a0a0f</scolor></wallpaper>')
+        local_file(a,BGXML,('\n'.join(xml+['</wallpapers>',''])).encode())
+        original=CSS.read_text() if CSS.exists() else ''
+        updated=re.sub(r"""@import\s+(?:url\()?["'][^"'\n]*?/Scarlet[^"'\n]*/gtk-4\.0/libadwaita\.css["']\)?;[ \t]*\n?""",'',original)
+        rule='@import url("'+(XDG/'themes'/THEME/'gtk-4.0/libadwaita.css').as_uri()+'");\n'
+        local_file(a,CSS,(rule+updated).encode())
+        for k,v in [('color-scheme','prefer-dark'),('accent-color','red'),('icon-theme',ICONS),('gtk-theme',THEME)]:
+            save(a,'org.gnome.desktop.interface',k,v)
+        save(a,'org.gnome.desktop.sound','theme-name','scarlet-vault')
+        save(a,'org.gnome.shell.extensions.user-theme','name',THEME)
+        for k in ['picture-uri','picture-uri-dark']:
+            save(a,'org.gnome.desktop.background',k,LENS.as_uri())
+        save(a,'org.gnome.desktop.background','picture-options','zoom')
+        save(a,'org.gnome.desktop.screensaver','picture-uri',(BG/'Ignition.png').as_uri())
+        terminal(a)
+        shell=select(SH)
+        enabled=[i for i in shell.get_strv('enabled-extensions') if i not in OLD]
+        disabled=[i for i in shell.get_strv('disabled-extensions') if i not in NEW+[GLASS,UT]]
+        save(a,SH,'disabled-extensions',disabled)
+        save(a,SH,'enabled-extensions',list(dict.fromkeys(enabled+[UT]+NEW+[GLASS])))
+        verify()
+        print('Saved previous state in',base)
+    except BaseException:
+        undo()
+        raise
+def read():
+    if not ACTIVE.is_file():raise SystemExit('No active Scarlet 51 snapshot')
+    a=json.loads(ACTIVE.read_text())
+    if a['project']!=str(P):raise SystemExit('Use the installer in '+a['project'])
+    return a
+def matches(s,k,value,target):
+    if s=='org.gnome.desktop.background' and k in ['picture-uri','picture-uri-dark']:
+        return value==LENS.as_uri() or value in [(BG/n).as_uri() for n in ('Ignition.png','Satin.png')]
+    return value==target
+def verify():
+    a=read()
+    issues=[]
+    for s,k,_,v in a['settings']:
+        if not matches(s,k,select(s).get_value(k).unpack(),v):issues.append(k)
+    for src,dst,_ in a['links']:
+        if not Path(dst).is_symlink() or Path(dst).resolve()!=Path(src) or not Path(src).exists():issues.append(dst)
+    for file,_,h in a['files']:
+        if not Path(file).is_file() or hashlib.sha256(Path(file).read_bytes()).hexdigest()!=h:issues.append(file)
+    if issues:raise RuntimeError('Settings or files differ: '+', '.join(issues))
+    print('Verified',len(a['links']),'links,',len(a['files']),'files and',len(a['settings']),'changed settings.')
+def undo():
+    a=read()
+    if (STATE/'launcher-icons/current.json').is_file():subprocess.run([P/'launcher-icons','undo'],check=True)
+    if not any(f==str(STUDIO) for f,*_ in a['files']) and STUDIO.is_file() and not STUDIO.is_symlink() and STUDIO.read_bytes()==entry(): STUDIO.unlink()
+    for s,k,before,after in reversed(a['settings']):
+        obj=select(s)
+        now=obj.get_value(k).unpack()
+        if not matches(s,k,now,after):
+            if s==SH and k in ('enabled-extensions','disabled-extensions'):
+                # Restore only our membership while retaining other extension choices.
+                keys=set(NEW+OLD+[UT,GLASS])
+                baseline=before if before is not None else obj.get_default_value(k).unpack()
+                before=[u for u in now if u not in keys]+[u for u in baseline if u in keys]
+            else:
+                print('Preserving later change',k);continue
+        if before is None:obj.reset(k)
+        else:obj.set_value(k,GLib.Variant(obj.get_value(k).get_type_string(),before))
+    Gio.Settings.sync()
+    for file,old,h in reversed(a['files']):
+        p=Path(file)
+        if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=h:
+            print('Preserving later file edit',file);continue
+        if old:write_file(p,Path(old).read_bytes(),Path(old).stat().st_mode&0o777)
+        else:p.unlink()
+    for src,dst,old in reversed(a['links']):
+        p=Path(dst)
+        if p==XDG/'themes'/THEME and CSS.is_file() and (p/'gtk-4.0/libadwaita.css').as_uri() in CSS.read_text():
+            print('Keeping linked theme for edited GTK stylesheet',p)
+            continue
+        if p.is_symlink() and os.readlink(p)==src:p.unlink()
+        if old and Path(old).is_dir():
+            if p.exists() or p.is_symlink():raise RuntimeError('Restore conflict '+dst+'. Saved at '+old)
+            Path(old).rename(p)
+    ACTIVE.rename(Path(a['dir'])/'restored.json')
+    print('Previous settings restored. Sign out and back in to clear cached extension code.')
+if __name__=='__main__':
+    if os.getuid()==0:raise SystemExit('Run as the desktop user')
+    if len(sys.argv)!=2 or sys.argv[1] not in ['apply','verify','undo']:raise SystemExit('Use apply, verify or undo')
+    {'apply':apply,'verify':verify,'undo':undo}[sys.argv[1]]()

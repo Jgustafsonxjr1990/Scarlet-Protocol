@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Scarlet Protocol 10 • GNOME
+Comment=Prism 10.8 • illuminated slits and brushed graphite
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Scarlet-Protocol-10-GNOME
+IconTheme=ScarletProtocol10GNOME
